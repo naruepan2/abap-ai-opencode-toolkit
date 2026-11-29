@@ -107,6 +107,31 @@ edge:
 | `consumed_by_app` | UI5 manifest | OData service → UI5 app |
 | `succeeds` | change comment (human-confirmed) | `_1` replaces `_0` |
 
+## The Coedit Idea — human-in-the-loop by choice
+
+Developer and AI may touch the same SAP object. The idea is **not** to ask permission
+before every write; it is to make *when the developer reviews the code* an explicit choice
+made **before** the write starts:
+
+- `direct` — the AI applies the reviewed change under CAS and runs to the gate.
+  This is the default (below).
+- `comment-proposal` — the AI inserts inert COEDIT blocks; activation is locked to
+  `DEFER`. The developer reads the proposal, then applies it (uncomment / edit and delete
+  the block) or sends feedback. Commented code is never compiled, so no syntax or ATC pass
+  can be claimed for it. SRVD has no in-source block — the proposal stays in the local
+  manifest.
+
+This is the human-in-the-loop path: the human reviews the proposal **before** it becomes
+active code. It is a write mode, not a second approval layer — both modes still use fresh
+read, `expected_source_hash` and read-back (§"Co-edit contract" in `docs/catalog.md`).
+
+**Unattended does not ask this mid-run.** The write mode is frozen in the approved
+envelope, then the agent runs to the UAT gate without a per-write question. If the
+developer wants the review step, they choose `comment-proposal` in the envelope before the
+run, or review at the UAT/manual-test boundary. Rule home:
+`config/opencode-skills/auto-abap-delivery/references/unattended-execution.md`; attended
+Pre-Flight timing: `config/opencode-agents/abap-developer-by-pongg.md`.
+
 ## Optional write mode: disabled comment blocks
 
 **Not the default.** Direct write (`APPLY_SOURCE_CHANGES`) stays the default path

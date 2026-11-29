@@ -4,6 +4,10 @@ Use `approve once, run to gate`. Freeze spec hash, target, package/TR/task, obje
 
 Continue silently when reversible, in scope/envelope, evidence-backed, and free of business ambiguity or production/irreversible effects. Defer non-blocking warnings and successful repairs to the final report.
 
+`write mode` is fixed at approval — never ask for it mid-run or per write. A developer
+review is either the pre-chosen `comment-proposal` path or the UAT/manual-test gate, not an
+extra question inside the run.
+
 Interrupt only for completion or a genuine decision boundary: scope/spec change, irreversible action, target mismatch, unresolved drift/lock, API/architecture trade-off, exhausted budget, missing tool/access, security/privacy/LUW blocker, or expired lease.
 
 Default run budget: 8 hours, 500 tool calls, 3 repairs per slice, 2 repeats of the same error, 7 agents, 3 parallel read tracks, 100 preview rows. These are defaults; honor approved project values.
