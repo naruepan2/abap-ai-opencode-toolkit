@@ -392,19 +392,43 @@ for a multi-unit change), send a short notice with only evidence-backed facts:
 
 - object + engine/client + intent id;
 - `Pre` / `Post` hash with the engine that produced each;
-- **What** — the actual change, derived from pre/post image or a real `compare_source`
-  diff; name the anchor/method, not a guessed line number;
+- **What** — a compact diff table, one row per changed hunk, plus the stated causes
+  and the things deliberately left unchanged (see template below);
 - structural state (syntax / activation / ATC) and `Functional: NOT_TESTED` where no
   runtime evidence exists (see `evidence-and-uat.md`);
 - pointer to `reports/DECISIONS.md` and the `.baseline/` pre-image.
 
+Template (keep the four labels; the table uses a single `Sign` column, unified-diff
+style, so the developer reads downwards instead of hopping between two columns):
+
+```text
+CHANGE NOTICE — <object> · <engine>/<client> · intent <id> · <time>
+────────────────────────────────────────────────────
+สาเหตุ  <root cause from the diff/evidence, one line>
+แก้     <what changed, one line>
+
+| Sign | Anchor | Code / ความเปลี่ยน | หมายเหตุ |
+|:----:|--------|--------------------|----------|
+|  -   | <method/line> | <old line> | ของเดิม |
+|  +   | <method/line> | <new line> | ผลที่ได้ |
+|  =   | <method/line> | <untouched line> | ไม่แตะ — เหตุผล |
+
+คงเดิม  <behaviour deliberately unchanged>
+ตรวจ    syntax … · activation … · read-back <hash> · Functional: NOT_TESTED
+อ้าง    spec … · CHANGELOG … · D<n> · baseline/DECISIONS pointer
+```
+
+`Sign` values: `+` added, `-` removed, `=` unchanged context. A changed line is shown
+as a paired `-` then `+`; never write only `+`. Cap the table at **5 rows**; beyond
+that, point to `compare_source` / `reports/DECISIONS.md` instead of pasting more.
+
 `direct` reports the applied diff. `comment-proposal` reports the inserted blocks and
 states that activation is `DEFER` — nothing there is active code. This is a human-in-
 the-loop report in both modes; in unattended it is emitted inline, it never asks a
-question and never pauses the run. Every `What`/`Where` claim must come from the
-pre/post images or the diff; if no baseline exists, write `UNVERIFIED: no pre-image`
-instead of a plausible summary. Detail stays in `reports/DECISIONS.md`; the notice
-is not a second evidence store.
+question and never pauses the run. Every table row, cause and `Where` claim must come
+from pre/post images or a real `compare_source` diff; if no baseline exists, write
+`UNVERIFIED: no pre-image` instead of a plausible summary. Detail stays in
+`reports/DECISIONS.md`; the notice is not a second evidence store.
 
 **Error routing** — meanings differ, so routes differ:
 
