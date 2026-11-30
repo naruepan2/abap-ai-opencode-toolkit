@@ -398,28 +398,49 @@ for a multi-unit change), send a short notice with only evidence-backed facts:
   runtime evidence exists (see `evidence-and-uat.md`);
 - pointer to `reports/DECISIONS.md` and the `.baseline/` pre-image.
 
-Template (keep the four labels; the table uses a single `Sign` column, unified-diff
-style, so the developer reads downwards instead of hopping between two columns):
+Template — one small table per heading; the `Sign` column belongs only to the
+`แก้` table. The developer can read any section on its own without hunting for a
+label inside a shared row:
 
 ```text
 CHANGE NOTICE — <object> · <engine>/<client> · intent <id> · <time>
 ────────────────────────────────────────────────────
-สาเหตุ  <root cause from the diff/evidence, one line>
-แก้     <what changed, one line>
 
+สาเหตุ
+| # | Anchor | เหตุการณ์ |
+|:-:|--------|-----------|
+| 1 | <method/line> | <root cause fact 1> |
+| 2 | <method/line> | <root cause fact 2> |
+| 3 | — | → <observed consequence> |
+
+แก้
 | Sign | Anchor | Code / ความเปลี่ยน | หมายเหตุ |
 |:----:|--------|--------------------|----------|
 |  -   | <method/line> | <old line> | ของเดิม |
 |  +   | <method/line> | <new line> | ผลที่ได้ |
-|  =   | <method/line> | <untouched line> | ไม่แตะ — เหตุผล |
 
-คงเดิม  <behaviour deliberately unchanged>
-ตรวจ    syntax … · activation … · read-back <hash> · Functional: NOT_TESTED
-อ้าง    spec … · CHANGELOG … · D<n> · baseline/DECISIONS pointer
+คงเดิม
+| รายการ | สถานะ |
+|--------|:-----:|
+| <behaviour / object> | ไม่แตะ — <reason> |
+
+ตรวจ
+| Check | Result |
+|------:|--------|
+| syntax / activate / inactive | … |
+| read-back <hash engine> | … |
+| Functional | NOT_TESTED — รอ UAT |
+
+อ้าง
+| เอกสาร | ค่า |
+|--------|-----|
+| spec | <version> REQ…/AC… |
+| CHANGELOG / D | <version> / D<n> |
+| detail | reports/DECISIONS.md · .baseline/<intent>.json |
 ```
 
 `Sign` values: `+` added, `-` removed, `=` unchanged context. A changed line is shown
-as a paired `-` then `+`; never write only `+`. Cap the table at **5 rows**; beyond
+as a paired `-` then `+`; never write only `+`. Cap **each table at 5 rows**; beyond
 that, point to `compare_source` / `reports/DECISIONS.md` instead of pasting more.
 
 `direct` reports the applied diff. `comment-proposal` reports the inserted blocks and
