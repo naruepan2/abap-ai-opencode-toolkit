@@ -385,6 +385,27 @@ For RAP, group by activation unit (dependency / SCC) and undo only AI-written
 objects in reverse topological order. Keep pre-images for the open TR plus 30–90
 days after release, pin any incident blob, and keep `.baseline/` out of git.
 
+**Change Notice — report back to the developer immediately after the write.**
+Do not make the developer open `CHANGELOG.md`, `spec.md` or the program to find out
+what a change did. Right after post-write read-back (and after each activation unit
+for a multi-unit change), send a short notice with only evidence-backed facts:
+
+- object + engine/client + intent id;
+- `Pre` / `Post` hash with the engine that produced each;
+- **What** — the actual change, derived from pre/post image or a real `compare_source`
+  diff; name the anchor/method, not a guessed line number;
+- structural state (syntax / activation / ATC) and `Functional: NOT_TESTED` where no
+  runtime evidence exists (see `evidence-and-uat.md`);
+- pointer to `reports/DECISIONS.md` and the `.baseline/` pre-image.
+
+`direct` reports the applied diff. `comment-proposal` reports the inserted blocks and
+states that activation is `DEFER` — nothing there is active code. This is a human-in-
+the-loop report in both modes; in unattended it is emitted inline, it never asks a
+question and never pauses the run. Every `What`/`Where` claim must come from the
+pre/post images or the diff; if no baseline exists, write `UNVERIFIED: no pre-image`
+instead of a plausible summary. Detail stays in `reports/DECISIONS.md`; the notice
+is not a second evidence store.
+
 **Error routing** — meanings differ, so routes differ:
 
 | Result | Meaning | Route |
