@@ -453,32 +453,41 @@ from pre/post images or a real `compare_source` diff; if no baseline exists, wri
 
 **In-code why tag — leave the reason at the site, not only in the report.**
 The Change Notice is read once; the code is read for years. When a change adds
-behaviour a future reader cannot derive from the call itself, put **one** line above
-the changed statement (above the block if the change spans several statements):
+behaviour a future reader cannot derive from the call itself, put a tag above the
+changed statement (above the block if the change spans several statements). In a
+`direct` write the tag is **1 mandatory line + up to 2 optional trap lines**:
 
 ```abap
 *--- D63 AC-43 · why: DO items needing PGI must be coloured on the first display ---*
     apply_option8_color( ).
+
+*--- D58 AC-43 · why: keep message text on red DO rows ----------------------------*
+*   Trap: select clears PROGRAM_MESSAGE (~5896); summary (~6746) writes back      *
+*   only INITIAL/icon_led_inactive — keep the OR condition.                       *
+    IF <ls_row>-program_message IS INITIAL ...
 ```
 
 | Rule | Reason |
 |---|---|
-| One line, immediately above the target; above the whole existing comment group if one sits there | keeps the target adjacent, never splits a group |
+| Line 1 is **mandatory**: `D<n>` + `why:`, ≤100 chars | always answers "why is this here" |
+| Lines 2–3 are **optional** — only for a real trap/constraint that a later editor would break, and only with evidence | a third line without a trap is narrative, not reason |
+| Never use lines 2–3 to retell the cause already in the notice's `สาเหตุ` table | that table owns the full cause; the tag is a pointer, not a second evidence store |
+| Cap **3 lines total**; **ASCII only** (Thai stays in the notice and `reports/DECISIONS.md`) | limits the staleness surface; codepage portability is not verified per system |
+| Immediately above the target; above the whole existing comment group if one sits there | keeps the target adjacent, never splits a group |
 | State **why**, never restate what the call does | `apply_option8_color( )` already says what; a what-comment is noise |
 | `D<n>` must exist in that program's `reports/DECISIONS.md`; no decision → omit the id | never invent a decision number |
 | `AC-<n>` only when the acceptance criterion is the reason | traceable to `spec.md` |
-| **ASCII only** — Thai stays in the notice and `reports/DECISIONS.md` | source codepage portability is not verified per system |
 | Write it in the **same CAS write** as the code | one Pre/Post hash, no second write, no drift |
-| Later touch of the tagged statement → re-check the tag in the same write (update or delete) and say so in the notice | an unreviewed tag becomes false evidence in source |
-| Add it only when the reason is not obvious from the code | otherwise it is churn against the smallest-patch rule |
+| Later touch of the tagged statement → re-check **every** tag line in the same write; delete lines 2–3 when the trap is gone | an unreviewed tag becomes false evidence in source |
+| Add a tag only when the reason is not obvious from the code | otherwise it is churn against the smallest-patch rule |
+| **`comment-proposal` stays at 1 line** — the COEDIT block already carries BEFORE/OLD/NEW | no duplicated detail inside a disabled block |
 
 Object families (comment syntax is probed, not assumed — `coedit-index.md:148-158`):
 `"`/`*` for PROG, CLAS, FUNC/FUGR; `//` for DDLS, DDLX, DCLS, BDEF (BDEF has no
 `/* */`); **SRVD takes no comment at all** — report `comment: N/A (SRVD rejects
-comments)` and keep the proposal in the local manifest. In `comment-proposal` mode the
-tag lives inside the disabled block and the developer keeps it when applying the
-block. A tag is not a second evidence store: if the reason needs a paragraph, the
-paragraph belongs in `reports/DECISIONS.md` and the tag stays a pointer.
+comments)` and keep the proposal in the local manifest. A tag is not a second evidence
+store: if the reason needs a paragraph, the paragraph belongs in
+`reports/DECISIONS.md` and the tag stays a pointer.
 
 **Error routing** — meanings differ, so routes differ:
 
