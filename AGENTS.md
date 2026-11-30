@@ -93,7 +93,7 @@ Record the four answers in the project resume card (`FS`, `Change type`, `Produc
 - Do not edit vendor agents or skills. Only `*-by-pongg` files and newly created
   personal skills may be edited, and only after approval.
 - Keep Copilot and OpenCode separate: this repository is the OpenCode side.
-- Never commit credentials or customer data.
+- Never commit or push credentials or customer data. See `SECURITY.md`.
 - Never commit a path that exists only on this machine (`C:\...`, `D:\...`). Shipped
   files use repo-relative paths or `~`, because the repository is also the installer for
   the next machine; `closeout.py` reports a leak as an issue.

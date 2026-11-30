@@ -1,12 +1,17 @@
 # Security policy
 
-## Never commit
+## Never commit or push
 
 - passwords, passphrases, PINs, tokens, API keys
 - `.env` files or credential stores
 - SAP password files or connection credentials
 - customer data, production extracts, personal data
 - screenshots that contain credentials or customer data
+
+**Absolute:** no approval, flag or emergency widens this. A `git push` publishes
+history — deleting a file in a later commit does not remove it. Before staging, scan
+changed files for credential-shaped assignments, private keys, provider tokens,
+Basic auth and `user:pass@` URLs; stop on any non-placeholder hit.
 
 ## Allowed in the instance only
 
