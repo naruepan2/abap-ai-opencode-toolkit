@@ -5,6 +5,8 @@
 - passwords, passphrases, PINs, tokens, API keys
 - `.env` files or credential stores
 - SAP password files or connection credentials
+- real logon IDs and personal email addresses (author handles and placeholders are fine)
+- customer-specific identifiers: transport and document numbers, customer names
 - customer data, production extracts, personal data
 - screenshots that contain credentials or customer data
 
@@ -18,6 +20,12 @@ Basic auth and `user:pass@` URLs; stop on any non-placeholder hit.
 - SAP system IDs, SIDs, and client numbers
 - object names, table names, field names, code snippets
 - synthetic or public test data
+- SAP logon IDs in the git-ignored config, never in a shipped file
+
+`python scripts/credential_check.py` scans shipped files; `--customer-ids` adds
+transport/document numbers (review, not a hard issue — examples are legitimate),
+and `--history` scans what was committed. It prints labels and locations only,
+never matched values. `closeout.py` runs the shipped-file scan on every close-out.
 
 The instance is `workspace/` (memory cards, knowledge, mirrored specs). It is
 git-ignored here and stays on this machine or in its own private repository. The

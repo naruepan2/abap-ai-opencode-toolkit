@@ -12,6 +12,7 @@ rot between sessions if nobody looks.
   5. the program spec is usable   (front matter, FS file, REQ/AC tables, open questions)
   6. shipped files are portable   (no path that exists only on this machine)
   7. the memory audit was written (counts and reason codes in the project card)
+  8. shipped files carry no credential or customer identifier (credential_check.py)
 
 Usage
   python scripts/closeout.py                          # newest card
@@ -32,6 +33,11 @@ try:  # sibling module; present when the script is run from scripts\
     from specs_sync import check as check_mirror
 except ImportError:  # imported from elsewhere, or the script is missing
     check_mirror = None
+
+try:  # credential guard for shipped files; never prints a matched value
+    from credential_check import check as check_credentials
+except ImportError:
+    check_credentials = None
 
 from _paths import MEM, PROJECTS, REPO
 
@@ -511,6 +517,8 @@ def main():
                          "python scripts/specs_sync.py --write"))
     knowledge = check_knowledge(warnings)
     check_portability(findings)
+    if check_credentials:
+        check_credentials(findings, warnings)
 
     name = "no card"
     if card:
