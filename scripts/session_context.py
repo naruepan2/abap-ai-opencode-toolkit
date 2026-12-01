@@ -289,6 +289,14 @@ def toolset_line():
     return f"{total} \u00b7 " + ", ".join(parts)
 
 
+def missing_files():
+    """Required memory files, checked in every mode including --tiny."""
+    missing = [name for name, _ in FILES_ON_DEMAND if not (MEM / name).is_file()]
+    if not (MEM / "README.md").is_file():
+        missing.append("README.md")
+    return missing
+
+
 def checks():
     """Return (line, registry_details, memory_details) for the health line."""
     reg = run("registry_check.py", ["--check", "--brief"])
@@ -309,6 +317,9 @@ def checks():
         match = re.search(r"issues\s+(\d+),\s+warnings\s+(\d+)", mem)
         if match:
             parts.append(f"memory {match.group(1)} issues / {match.group(2)} warnings")
+        for line in mem.splitlines():
+            if line.strip().startswith("!"):
+                detail.append(("memory", line.strip().lstrip("! ").strip()))
     return " \u00b7 ".join(parts) or "checks skipped", detail, (reg, mem)
 
 
@@ -478,8 +489,10 @@ def main():
         health, detail, _ = ("", [], ("", ""))
         if not args.no_checks:
             health, detail, _ = checks()
-        issues = re.search(r"(\d+) issues", health)
-        if issues and int(issues.group(1)) > 0:
+        # Sum every scanner: the first "N issues" is the registry, so a matching
+        # memory issue used to be hidden in --tiny (F2).
+        issues = sum(int(n) for n in re.findall(r"(\d+) issues", health))
+        if issues > 0:
             out(f"HEALTH   {health}")
             for scope, line in detail[:2]:
                 out(f"  ! {scope}: {line}")
@@ -494,6 +507,11 @@ def main():
         if line:
             out(f"KNOW     {line}")
         out("FULL     python scripts/session_context.py   (task tier)")
+        missing = missing_files()
+        if missing:
+            out()
+            out("MISSING  " + ", ".join(missing))
+            return 1
         return 0
 
     health, detail, raw = ("checks skipped", [], ("", ""))
@@ -583,9 +601,7 @@ def main():
                              + (f"({rows})" if rows else ""))
         out("ON DEMAND  " + " \u00b7 ".join(sizes))
 
-    missing = [name for name, _ in FILES_ON_DEMAND if not (MEM / name).is_file()]
-    if not (MEM / "README.md").is_file():
-        missing.append("README.md")
+    missing = missing_files()
     if missing:
         out()
         out("MISSING  " + ", ".join(missing))

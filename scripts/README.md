@@ -55,7 +55,8 @@ Read-only check of the things that rot between sessions: the inbox (open rows, t
 age, the cap), the project card (the four change-contract answers and how old it is),
 a referenced plan file (exists; how many todos are open or blocked), knowledge entries
 (none unconfirmed for 180 days), the program spec/changelog, shipped-file portability,
-and the memory-audit line in the card.
+the shipped-file credential/customer-ID guard (`credential_check.py`), and the
+memory-audit line in the card.
 
 ```bash
 python scripts/closeout.py                          # newest card
@@ -66,6 +67,21 @@ Exit `0` means no issue; `1` means an issue from any checked area — a missing 
 unparsable table, a malformed memory-audit line, or a spec/changelog/portability failure.
 Warnings (an old open row, a missing contract answer, a blocked todo, a stale entry) are
 human decisions and do not fail the check.
+
+## `credential_check.py` — shipped-file guard
+
+Read-only scan of shipped text files for credential-shaped assignments, logon IDs,
+email addresses, private keys, provider tokens and `user:pass@` URLs. It reports file
+and line only, never a matched value. `closeout.py` calls it on every close-out.
+
+```bash
+python scripts/credential_check.py              # shipped files
+python scripts/credential_check.py --customer-ids  # + transport/document numbers (review)
+python scripts/credential_check.py --history    # + unique git blobs (audit)
+```
+
+Exit `0` means no issue; `1` means a credential-shaped hit. Customer IDs are warnings
+because shipped docs may legitimately carry example transport numbers.
 
 ## `coedit_baseline.py` — local pre-image store
 

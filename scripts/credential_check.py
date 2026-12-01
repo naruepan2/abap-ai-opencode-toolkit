@@ -46,6 +46,10 @@ PATTERNS = [
 ]
 
 RULE_WORD = re.compile(r"(?i)never|do not|don't|must not|forbid|h[a-z]*m|ไม่เก็บ|ไม่บันทึก|ไม่เขียน")
+# Only known code forms are exempt. A blanket "contains $ / ( / =" exemption lets a
+# real secret such as Abc$d1234xyz pass the guard (F1/E2).
+CODE_CALL = re.compile(r"(?i)^(?:re\.(?:search|compile|match|findall)|Get-|Set-|Invoke-|Read-|ConvertFrom-|New-|Test-)\b")
+SCRIPT_PATH = re.compile(r"(?i)^(?:[\\/]|\.?[\\/]).*\.ps1$|^(?:[\w-]+[\\/]).*\.ps1$")
 PLACEHOLDER = re.compile(
     r"(?i)^(<[^>]+>|\$\{?\w+\}?|\{\{.*\}\}|x{3,}|\*{3,}|your[_-]?|changeme|"
     r"example|dummy|placeholder|sample|test[_-]?|demo|none|null|true|false|"
@@ -59,11 +63,13 @@ def benign(value, line):
     v = value.strip().strip('"\'')
     if not v:
         return True
-    if "$" in v or "(" in v or "=" in v or v.endswith(".ps1"):
-        return True                      # code, variable, or a script path in help text
+    if v.startswith("$") or re.match(r"(?i)^Basic\s+\$", v):
+        return True                      # variable, not a literal value
+    if CODE_CALL.match(v) or SCRIPT_PATH.match(v):
+        return True                      # known code call or script path in help text
     if PLACEHOLDER.fullmatch(v):
         return True
-    if RULE_WORD.search(line) and PLACEHOLDER.search(v):
+    if RULE_WORD.search(line) and PLACEHOLDER.fullmatch(v):
         return True
     if re.search(r"@(example\.(com|org)|test\.|sample\.|localhost)", v, re.I):
         return True

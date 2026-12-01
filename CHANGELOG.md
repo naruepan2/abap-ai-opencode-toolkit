@@ -1,6 +1,14 @@
 # Changelog
 
-## Unreleased — 2026-11-25
+## Unreleased — 2026-12-01
+
+- 2026-12-01 — added the evidence-backed Change Notice (per-heading tables with a
+  `Sign` diff column) and the in-code why tag (one mandatory line plus up to two
+  evidenced trap lines in `direct` mode), strengthened `SECURITY.md` to forbid
+  committing/pushing credentials, added `scripts/credential_check.py` wired into
+  `closeout.py`, refreshed the registries, and closed the audit findings: credential
+  scanner bypass, `--tiny` health masking, the `specs_sync.py --write` delete guard,
+  and stale script docs. No SAP write and no history purge.
 
 - Recorded the Kreycin YouTube "4 ways to teach AI" transcript in `docs/source-catalogue.md`
   and `docs/idea-ledger.md`. One read-only gap-check reviewer confirmed all four methods are

@@ -177,6 +177,13 @@ def write():
     """Rebuild specs/ from Projects. Static files (README.md) are kept."""
     result = check()
     found = result["found"]
+    # ABAP_WORKSPACE can relocate the instance. Never delete an unrelated specs/
+    # subtree: require our own manifest or static marker before touching children.
+    if MIRROR.exists() and not (MANIFEST.is_file()
+                                or any((MIRROR / s).is_file() for s in STATIC)):
+        print(f"specs mirror not rebuilt: {MIRROR} has no {MANIFEST.name} or "
+              f"{sorted(STATIC)} marker - refusing to delete", file=sys.stderr)
+        return None
     if MIRROR.exists():
         for child in MIRROR.iterdir():
             if child.is_dir():
@@ -215,6 +222,8 @@ def main():
 
     result = write() if args.write else check()
     if args.write:
+        if result is None:
+            return 1
         print(f"specs mirror written: {result['programs']} programs, "
               f"{result['files']} files -> {MIRROR}")
         return 0
