@@ -15,6 +15,12 @@
   — and refreshed registries once. Prompt catalog 45.8k→41.8k chars, long_desc
   7→4, issues 0. BAdI and integration skills deliberately kept.
 
+- 2026-12-01 — added `scripts/prompt_footprint.py`: read-only, repeatable static
+  prompt-size snapshot with `--compare`; records catalog chars, the four injected
+  AGENTS/profile files and digest chars in gitignored reports. Tokens stay explicitly
+  HYPOTHESIS (no tokenizer installed); real per-session token counts are not exposed
+  by OpenCode Console, so the aggregate usage baseline is kept in gitignored scratch.
+
 - 2026-12-01 — added the evidence-backed Change Notice (per-heading tables with a
   `Sign` diff column) and the in-code why tag (one mandatory line plus up to two
   evidenced trap lines in `direct` mode), strengthened `SECURITY.md` to forbid

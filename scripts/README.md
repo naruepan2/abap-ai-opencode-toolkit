@@ -83,6 +83,23 @@ python scripts/credential_check.py --history    # + unique git blobs (audit)
 Exit `0` means no issue; `1` means a credential-shaped hit. Customer IDs are warnings
 because shipped docs may legitimately carry example transport numbers.
 
+## `prompt_footprint.py` — repeatable prompt-size baseline
+
+Read-only measure of the always-loaded footprint: registry catalog chars, the four
+injected AGENTS/profile files, and the digest output. Writes a JSON snapshot to the
+git-ignored `workspace/memory/reports/`. No tokenizer is installed — every token
+figure is a labelled HYPOTHESIS, not a measured model token count.
+
+```bash
+python scripts/prompt_footprint.py
+python scripts/prompt_footprint.py --compare workspace/memory/reports/<older>.json
+python scripts/prompt_footprint.py --no-write
+```
+
+Use `--compare` after a prompt change to get a deterministic char/byte delta. The
+model's real token counter lives in OpenCode Console (`get_usage`) and is aggregate,
+not per-session — see gitignored `workspace/memory/scratch/token-usage-baseline-20261201.md`.
+
 ## `coedit_baseline.py` — local pre-image store
 
 Content-addressed pre-images for the co-edit contract. `save` writes a gzip blob
