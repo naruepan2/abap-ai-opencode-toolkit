@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T20:06:19+00:00",
+  "generated_at": "2026-12-01T07:00:22+00:00",
   "agents": [
     {
       "id": "abap-auto-delivery-by-pongg",
@@ -381,7 +381,7 @@
         "sap-st22-dump-analysis"
       ],
       "description": "Read-only SAP ST22 dump analyst using ARC-1 SAPDiagnose(action=dumps), with optional separately confirmed ARC-1 source reads for deeper ABAP root-cause analysis. Use for listing dumps, inspecting a dump ID, explaining short dumps/call stacks, or tracing timeout evidence into implicated source. Never",
-      "hash": "e60ed75e340e9ee06c3cb1e879fbb3df50156d33b5cf3d665d9fac36083e7df2",
+      "hash": "f292970f8b85349753a912c19f435ed8caeba5ec7c8726dfbe9bcfa3a16f514e",
       "status": "active",
       "last_validated": "2026-11-13"
     }

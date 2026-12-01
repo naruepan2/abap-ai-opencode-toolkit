@@ -9,6 +9,12 @@
   AGENTS, both profiles and `install.ps1` deliberately untouched — the installer would
   append a block because the live file has no marker. Skill parking is a separate step.
 
+- 2026-12-01 — token-diet park step: moved the cloud/clean-core cluster
+  (`abap-cloud`, `abap-cloud-migration`, `atc-cloudification`,
+  `btp-abap-environment`) to `skills-parked/` — reversible via `RESTORE.md` Wave 4
+  — and refreshed registries once. Prompt catalog 45.8k→41.8k chars, long_desc
+  7→4, issues 0. BAdI and integration skills deliberately kept.
+
 - 2026-12-01 — added the evidence-backed Change Notice (per-heading tables with a
   `Sign` diff column) and the in-code why tag (one mandatory line plus up to two
   evidenced trap lines in `direct` mode), strengthened `SECURITY.md` to forbid
