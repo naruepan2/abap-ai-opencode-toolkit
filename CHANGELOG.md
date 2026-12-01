@@ -2,6 +2,13 @@
 
 ## Unreleased — 2026-12-01
 
+- 2026-12-01 — token-diet repo step: `session_context.py` digest now keeps wrapped
+  bullet continuations (restores three policy facts); `sap-data-verify` description
+  676→496 and `auto-abap-delivery` 519→362 chars with trigger sentences and all six
+  hard gates intact; toolkit `AGENTS.md` duplicated prose → pointers (−711 B). Global
+  AGENTS, both profiles and `install.ps1` deliberately untouched — the installer would
+  append a block because the live file has no marker. Skill parking is a separate step.
+
 - 2026-12-01 — added the evidence-backed Change Notice (per-heading tables with a
   `Sign` diff column) and the in-code why tag (one mandatory line plus up to two
   evidenced trap lines in `direct` mode), strengthened `SECURITY.md` to forbid

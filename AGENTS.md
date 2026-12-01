@@ -54,12 +54,7 @@ Record the four answers in the project resume card (`FS`, `Change type`, `Produc
 
 ## Working rules
 
-- **Session start is one call.** Run `python scripts/session_context.py` and pick a
-  tier: `light` (question/analysis → digest only), `task` (code, file, or SAP work
-  → digest + the project card + the project's knowledge domains), `deep` (new
-  project, incident, design → digest + every memory file). Details and the write
-  rules live in `workspace/memory/README.md`; do not re-read a file the digest shows
-  is not needed.
+- **Session start is one call.** Run `python scripts\session_context.py`; pick light/task/deep per global AGENTS.md section Memory. Full tier table and write rules: workspace/memory/README.md.
 - A convention that only one project follows (naming, object prefixes, transport and
   client rules) goes in `Projects\<PROJECT>\AGENTS.md` §Conventions — not in the
   knowledge base, which is loaded without knowing which project is active. One
@@ -67,14 +62,7 @@ Record the four answers in the project resume card (`FS`, `Change type`, `Produc
 - The digest runs the registry and memory checks. If it reports an **issue**, show
   the short summary and propose a fix. Warnings (a new asset, a stale date, an idle
   on-demand server, a domain at its cap) need a human decision, not a turn.
-- **During work:** log an incident in `workspace/memory/corrections.md` (the inbox),
-  one row of at most 240 characters, status `open`, the moment it happens.
-- **At close-out, consolidate — one outcome per open row:** merge it into
-  `workspace/memory/knowledge/<domain>.md` (`Seen +1`), add a new entry, promote it to an
-  `AGENTS.md` line or a skill, or drop it as a one-off. Set the row `drained`, then
-  update the project resume card. One batched edit per file, no re-read. Finish with
-  `python scripts/closeout.py` — it checks the inbox, the card, the plan and the
-  knowledge dates, and blocks only on something broken.
+- **Inbox + close-out:** log a correction the moment it happens; consolidate each open row to one outcome at close-out (global AGENTS.md section Memory / workspace/memory/README.md). Finish with `python scripts\closeout.py`.
 - **Long runs get a plan.** For a task with more than a few steps, copy
   `templates/plan.md` to the program folder as `plan-<task>.md` and get the plan
   approved once. It carries the goal, the acceptance test (= stop condition), the four
@@ -90,8 +78,7 @@ Record the four answers in the project resume card (`FS`, `Change type`, `Produc
   step leaves the approved scope.
 - Do not create a new log: the knowledge base grows by **editing** entries, not by
   appending rows. A rule that repeats belongs in a check, not in prose.
-- Do not edit vendor agents or skills. Only `*-by-pongg` files and newly created
-  personal skills may be edited, and only after approval.
+- Vendor agents/skills are read-only: full rule verbatim in global AGENTS.md.
 - Keep Copilot and OpenCode separate: this repository is the OpenCode side.
 - Never commit or push credentials or customer data. See `SECURITY.md`.
 - Never commit a path that exists only on this machine (`C:\...`, `D:\...`). Shipped

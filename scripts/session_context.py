@@ -413,13 +413,22 @@ def knowledge_line(selected=None):
 
 
 def digest_block(path):
-    """Read a curated bullet list between the digest markers."""
+    """Read a curated bullet list between the digest markers.
+
+    Wrapped bullets keep their continuation lines; join them to the bullet.
+    """
     text = read(path)
     if DIGEST_START not in text or DIGEST_END not in text:
         return []
     body = text.split(DIGEST_START, 1)[1].split(DIGEST_END, 1)[0]
-    return [line.strip()[2:].strip() for line in body.splitlines()
-            if line.strip().startswith("- ")]
+    bullets = []
+    for line in body.splitlines():
+        line = line.strip()
+        if line.startswith("- "):
+            bullets.append(line[2:].strip())
+        elif line and bullets:
+            bullets[-1] += " " + line
+    return bullets
 
 
 # -------------------------------------------------------------------------- git
