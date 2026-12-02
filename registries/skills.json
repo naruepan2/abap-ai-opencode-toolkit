@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T07:00:22+00:00",
+  "generated_at": "2026-12-02T04:01:14+00:00",
   "skills": [
     {
       "id": "abap-runtime-analysis",
@@ -1026,7 +1026,7 @@
       "harness": "agents",
       "path": "~\\.agents\\skills\\sap-abap-reverse-engineering\\SKILL.md",
       "owner": "vendor",
-      "hash": "0a027f4a16da4794e64e5535c2fdc2d76162efbfc06eaeb27668b301e28987c0",
+      "hash": "7a0938939174fff0057ac0e0f129579ab7dfbf322150d7abc9512195a42961f6",
       "desc_chars": 344,
       "description": "Reverse-engineer SAP ABAP, CDS, RAP, Fiori, AMDP, SQL, DDIC, and related repository objects into evidence-grounded analysis. Use for read-only architecture discovery, dependency and field-lineage analysis, SAP ADT dependency reconciliation, complexity metrics, output catalogs, risks, and either a Te",
       "name_in_fm": true,
@@ -1161,9 +1161,9 @@
       "harness": "agents",
       "path": "~\\.agents\\skills\\sapui5\\SKILL.md",
       "owner": "vendor",
-      "hash": "be61450f73666085aa6603e9d82417a6e7e0889fd4568cdcbac55181e7afe584",
-      "desc_chars": 768,
-      "description": "This skill should be used when developing SAP UI5 applications, including creating freestyle apps, Fiori Elements apps, custom controls, testing, data binding, OData integration, routing, and troubleshooting. Use when building enterprise web applications with SAP UI5 framework, implementing MVC patt",
+      "hash": "7de51dffe6b7f422971a0ed79cf3cd5b0307a736a8b50e828cd6bfbb88f4b001",
+      "desc_chars": 312,
+      "description": "Develop SAP UI5 applications: freestyle, Fiori Elements, custom controls, data binding, OData v2/v4, routing, MVC, manifest.json, XML views, controllers, JSON models, sap.m responsive UI, QUnit/OPA5 tests, mock servers, XSS/CSP, performance, accessibility, debugging, sap.ui.mdc and TypeScript contro",
       "name_in_fm": true,
       "has_desc": true,
       "name_matches_dir": true,
@@ -1491,7 +1491,7 @@
       "harness": "copilot",
       "path": "~\\.copilot\\skills\\sap-abap-reverse-engineering\\SKILL.md",
       "owner": "vendor",
-      "hash": "6ffa1e756eb7c0d99ee5eaea33edc5d342aaf0e989d17746d5fe7bb9ac235ab0",
+      "hash": "de934be0a2b720b7b10f989e2b1785035b587f3bb64617401c480bc574bb8f47",
       "desc_chars": 344,
       "description": "Reverse-engineer SAP ABAP, CDS, RAP, Fiori, AMDP, SQL, DDIC, and related repository objects into evidence-grounded analysis. Use for read-only architecture discovery, dependency and field-lineage analysis, SAP ADT dependency reconciliation, complexity metrics, output catalogs, risks, and either a Te",
       "name_in_fm": true,

@@ -1,6 +1,13 @@
 # Changelog
 
-## Unreleased — 2026-12-01
+## Unreleased — 2026-12-02
+
+- 2026-12-02 — prompt-budget measurement fix: `registry_check.py` now sums the
+  skill catalog the harness actually injects (opencode + `~/.agents/skills`,
+  deduped by id) instead of the opencode root alone — 37 / 19.5k → 79 / 35k chars;
+  `browse` and `open-computer-use` added to `optional_namespaces` after the
+  harness dropped them from the live catalog (40 drift issues → 0). `tool-map.md`
+  rule 6 adds batch/cap/summarize. No SAP call, no config/daemon change.
 
 - 2026-12-01 — token-diet repo step: `session_context.py` digest now keeps wrapped
   bullet continuations (restores three policy facts); `sap-data-verify` description

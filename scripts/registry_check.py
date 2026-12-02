@@ -367,7 +367,7 @@ def cmd_init(refresh=False):
     full = scan_tools_full()
     prev_tools = load_json(REG / "tools.json", {})
     # FIX: the archived default had a typo; keep it aligned with registries/tools.json.
-    optional = prev_tools.get("optional_namespaces", ["ai-dev-ds4-100", "ai-dev-ds4-900", "ai-dev-gsd-120", "arc1-ds4-100", "arc1-gsd-110", "sap-gui", "sap-abap-docs", "playwright"])
+    optional = prev_tools.get("optional_namespaces", ["ai-dev-ds4-100", "ai-dev-ds4-900", "ai-dev-gsd-120", "arc1-ds4-100", "arc1-gsd-110", "sap-gui", "sap-abap-docs", "playwright", "browse", "open-computer-use"])
     tools = {
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "source": "live tool catalog snapshot",
@@ -519,9 +519,16 @@ def cmd_check(brief=False):
     skill_review = len(new_skills) + len(stale)
     agent_review = len(new_agents)
     mcp_review = len(new_mcp) + len(mcp_idle)
-    # Prompt cost: what the harness injects into every session.
-    opencode_skills = [s for s in skills if s["harness"] == "opencode"]
-    skill_chars = sum(int(s.get("desc_chars") or 0) for s in opencode_skills)
+    # Prompt cost: what the harness injects into every session. OpenCode loads
+    # both its own skills root and the shared ~/.agents/skills root; a name that
+    # exists in both is injected once, so dedupe by id before summing.
+    injected = {}
+    for s in skills:
+        if s["harness"] not in ("opencode", "agents"):
+            continue
+        injected.setdefault(s.get("id") or s.get("name_in_fm"), s)
+    injected_skills = list(injected.values())
+    skill_chars = sum(int(s.get("desc_chars") or 0) for s in injected_skills)
     tool_list = (full or {}).get("tools", [])
     tool_chars = sum(len(t.get("description") or "") for t in tool_list)
     prompt_notes = []
@@ -534,7 +541,7 @@ def cmd_check(brief=False):
     if skill_chars > PROMPT_SKILL_BUDGET:
         prompt_notes.append(
             f"skill catalog is {skill_chars} chars over budget {PROMPT_SKILL_BUDGET} "
-            f"({len(opencode_skills)} skills); park unused skills")
+            f"({len(injected_skills)} skills); park unused skills")
     if tool_chars > PROMPT_TOOL_BUDGET:
         hot = {}
         for t in tool_list:
@@ -603,7 +610,7 @@ def cmd_check(brief=False):
         print(f"agents: {len(agents)} (editable={len(editable)}, vendor={len(agents)-len(editable)}, new={len(new_agents)}, missing_skills={len(agent_missing)})")
         print(f"mcp: {len(mcp)} (enabled={sum(1 for x in mcp if x.get('enabled'))}, disabled={sum(1 for x in mcp if not x.get('enabled'))}, zero_tools={len(mcp_zero)})")
         print(f"tools: {(snap or {}).get('total', 0)} namespaces={len(ns)} changes={len(tool_changes)} new={len(new_tools)} missing={len(missing_tools)}")
-        print(f"prompt: skills {skill_chars / 1000:.1f}k ({len(opencode_skills)}) "
+        print(f"prompt: skills {skill_chars / 1000:.1f}k ({len(injected_skills)}) "
               f"+ tools {tool_chars / 1000:.1f}k ({len(tool_list)}) "
               f"= {(skill_chars + tool_chars) / 1000:.1f}k chars per session")
         print(f"issues: {issues} warnings: {warnings}")
@@ -681,8 +688,8 @@ def cmd_check(brief=False):
 
     lines.append("## Prompt budget")
     lines.append("")
-    lines.append(f"- skills (opencode): {skill_chars} chars of description across "
-                 f"{len(opencode_skills)} entries — budget {PROMPT_SKILL_BUDGET}")
+    lines.append(f"- skills (injected: opencode+agents): {skill_chars} chars of description across "
+                 f"{len(injected_skills)} entries — budget {PROMPT_SKILL_BUDGET}")
     lines.append(f"- tools: {tool_chars} chars of description across {len(tool_list)} "
                  f"tools — budget {PROMPT_TOOL_BUDGET}")
     lines.append("")

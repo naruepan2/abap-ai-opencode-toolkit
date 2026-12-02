@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T07:00:22+00:00",
+  "generated_at": "2026-12-02T04:01:14+00:00",
   "agents": [
     {
       "id": "abap-auto-delivery-by-pongg",
@@ -223,7 +223,7 @@
         "sap-abap-reverse-engineering"
       ],
       "description": "Evidence-driven, strictly read-only reverse engineering of SAP ABAP, CDS, RAP, classic reports, classes, functions, and services. Supports autonomous dependency discovery, dependency evidence reconciliation, and Technical Specification or chat-only analysis.",
-      "hash": "c1007fd9ed31dd7c89ef753a627b0a53e2def43962e19f3d4dd728244647b01a",
+      "hash": "6563e08bed70c5bef6d970554df7114dc7dba91deec7755f95f3ec3e50582f78",
       "status": "active",
       "last_validated": "2026-11-13"
     },
