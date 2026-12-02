@@ -7,7 +7,9 @@
   `~/.config/opencode/opencode.json`; `sap-abap-docs` stays on. Catalog 180/26.5k
   → 105/16.0k, static prompt 79,526 → 69,004 chars (~17.3k tokens HYPOTHESIS).
   **The saving did not hold:** the namespace left the running catalog for a few
-  minutes, then came back while the config still said `false` — so the live catalog
+  minutes, then came back because a picker toggle in the other session published it
+  to every session (user-confirmed) - `enabled: false` in the file does not beat a
+  toggle — so the live catalog
   is not a mirror of the config, the restart is still required, and `tools_now.py` /
   `registry_check.py` warn when the two disagree (recorded in `tool-map.md`). A BOM
   added by the edit was stripped and `registry_check` re-verified 0 issues.
