@@ -4,15 +4,17 @@
 
 - 2026-12-02 — token-diet server step (C): `ai-dev-ds4-100` (75 tools / 10,489
   chars) and the tool-less `open-computer-use` set to `"enabled": false` in
-  `~/.config/opencode/opencode.json`; `sap-abap-docs` stays on. Catalog 180/26.5k
-  → 105/16.0k, static prompt 79,526 → 69,004 chars (~17.3k tokens HYPOTHESIS).
+  `~/.config/opencode/opencode.json`; `sap-abap-docs` stays on. The catalog briefly
+  read 105/16.0k, then went back to 180/26.5k — the real result is 131/21.0k below.
   **The saving did not hold:** the namespace left the running catalog for a few
   minutes, then came back because a picker toggle in the other session published it
   to every session (user-confirmed) - `enabled: false` in the file does not beat a
-  toggle — so the live catalog
-  is not a mirror of the config, the restart is still required, and `tools_now.py` /
-  `registry_check.py` warn when the two disagree (recorded in `tool-map.md`). A BOM
-  added by the edit was stripped and `registry_check` re-verified 0 issues.
+  toggle. After the daemon restart at 11:47 the change is **in effect**: catalog
+  131 / 21.0k, static prompt 73,795 chars (~18.4k tokens HYPOTHESIS). `browse`
+  (26 tools / 5,045 chars) came back with the fresh daemon - it lives under
+  `mcp.servers.browse`, which a running daemon does not load - so the net saving is
+  the `ai-dev` 75 tools. `tools_now.py` and `registry_check.py` now agree with the
+  config (0 issues); a BOM added by the earlier edit was stripped before the restart.
 
 - 2026-12-02 — token-diet park step (Wave 5): 14 skills moved to
   `~/.config/opencode/skills-parked/` (8 from `abap-skills/skills/`, 6 from
