@@ -367,6 +367,12 @@ ai-dev; ARC-1 `SAPWrite` is not mounted here, so do not claim the same guard on
 7. Verify with `force_refresh=true` or a different engine: a read right after
    activation can be served from cache. Activated is not the same as observed.
    Never compare an ARC-1 hash with an ai-dev hash.
+8. A whole-method or body replacement must preserve its neighbours: list the
+   `METHOD` names in the include before the write, and compare the list again after
+   the read-back. A swap that returns a clean hash can still lose a method the
+   replacement text dropped — the hash proves what arrived, not what left. When the
+   list changed and the drop was not intended, diff the previous version
+   (`VERSIONS`) before writing again.
 
 **Baseline and undo** — only the actual write-set gets a pre-image, never the
 whole package or TR. After the fresh read and before the first write, store it
