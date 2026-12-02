@@ -2,6 +2,14 @@
 
 ## Unreleased — 2026-12-02
 
+- 2026-12-02 — token-diet park step (Wave 5): 14 skills moved to
+  `~/.config/opencode/skills-parked/` (8 from `abap-skills/skills/`, 6 from
+  `skills/` root) with a restore block in `skills-parked/RESTORE.md`. Injected
+  catalog 35.0k/79 → 28.5k/65 (−6,455 chars); `prompt_footprint` combined
+  86,026 → 79,526. Wave 4's `abap-cloud` restore now depends on also restoring
+  `released-abap-classes` — noted in `RESTORE.md`. `--check` 0 issues/7 warnings,
+  `memory_check` 0/1, `closeout` 0/1, `compatibility` valid.
+
 - 2026-12-02 — prompt-budget measurement fix: `registry_check.py` now sums the
   skill catalog the harness actually injects (opencode + `~/.agents/skills`,
   deduped by id) instead of the opencode root alone — 37 / 19.5k → 79 / 35k chars;
