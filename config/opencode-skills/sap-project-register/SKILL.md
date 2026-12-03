@@ -31,9 +31,9 @@ Only when the folder does not exist. If it exists, stop and tell the user to use
   list (empty at first). Use `Projects/README.md` §"Project README template".
 - `AGENTS.md` — scope, System table, empty Programs section, §Conventions with
   "add with date and decision; ask, do not infer", §Deploy "not yet approved",
-  §Session start. Use **§Project-level template** in
-  `abap-ai-opencode-toolkit/templates/AGENTS.md` — that file also contains a
-  global pointer block and a program-level block; do **not** copy the whole file.
+  §Session start. Copy `abap-ai-opencode-toolkit/templates/project-AGENTS.md`
+  — a dedicated project template. Do **not** copy `templates/AGENTS.md`: that file
+  is a pointer with three fenced blocks (global, program, project).
 - `project.yaml` — `project`, `system`, `code_client`, `test_client`,
   `allowed_packages` (so the program skill can decide about a TR),
   `transport: none`, `archive: _archive`, `sandbox: _sandbox`, `scope: project`.
