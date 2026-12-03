@@ -1,6 +1,6 @@
 ---
 name: sap-mcp-upgrade
-description: Check and upgrade MCP servers installed in OpenCode in one pass. Use for "upgrade MCP", "bump pin", "check MCP version", "what needs updating", "MCP pin drift". OpenCode-only, standalone: no other harness, no skill install suggestions.
+description: Check and upgrade MCP servers installed in OpenCode in one pass. Invoke only on an explicit user request about OpenCode MCP servers. Use for "upgrade MCP", "bump pin", "check MCP version", "what MCP needs updating", "MCP pin drift". OpenCode-only, standalone: no other harness, no skill install suggestions.
 ---
 
 # SAP MCP upgrade
@@ -18,8 +18,8 @@ manual commands below. Do not call a script that does not exist.
 
 Never run this skill at session start, from the digest, on a timer, or as
 background maintenance. Invoke it **only** when the user explicitly asks to
-check or upgrade something ("upgrade MCP", "bump pin", "check MCP version",
-"what needs updating"). A passing mention is not an invocation — ask first.
+check or upgrade OpenCode MCP ("upgrade MCP", "bump pin", "check MCP version",
+"what MCP needs updating"). A passing mention is not an invocation — ask first.
 No cron, no scheduled task, no auto-update daemon.
 
 The one-pass scan is read-only, but it still costs tool calls and tokens. That
