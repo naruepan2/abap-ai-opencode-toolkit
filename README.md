@@ -74,15 +74,24 @@ policy approval.
 | `auto-abap-delivery` | run control plane: methodology, slices, recovery, evidence, UAT handoff |
 | `senior-abap-development` | single-object design and implementation, classic or modern ABAP |
 | `opencode-backup` | manual, hash-verified snapshots of the instance and curated config |
-| `sap-program-register` | program scaffold with a one-question `PROG` template gate (bundled SALV sources) |
+| `sap-project-register` | project scaffold: folder, `project.yaml`, README/AGENTS (from `templates/project-AGENTS.md`), `_archive`/`_sandbox`, and an empty `templates/prog/` |
+| `sap-program-register` | program scaffold: read-only SAP lookup (found → report and stop), then one template question — project default / built-in SALV / blank / non-PROG |
+
+Both register skills share `docs/catalog.md` §"Registration contract". A project's PROG
+template lives in `Projects\<PROJECT>\templates\prog\` as **one** `template.md`
+manifest; `.abap` files and `variants/` are its parts, not separate templates.
+`python scripts\template_gate_check.py <folder>` reports `EMPTY`/`ONE` (exit 0) or
+`ORPHAN`/`MULTIPLE` (exit 1) and never picks one. Two manifests stop registration —
+the agent never deletes, renames or moves a user's template. The built-in SALV kit is
+under `config\opencode-skills\sap-program-register\references\salv-template\`.
 
 ## Layout
 
 ```
 abap-ai-opencode-toolkit\
 ├── install.ps1                    # one command: instance, junction, plugin, AGENTS
-├── scripts\                       # digest, closeout, checks, backup
-├── templates\                     # spec, changelog, plan, profile.md, instance seed
+├── scripts\                       # digest, closeout, checks, template-gate preflight, backup
+├── templates\                     # spec, changelog, plan, profile.md, project-AGENTS.md, instance seed
 ├── docs\                          # catalog, design, co-edit and capability notes
 ├── plugins\tool-snapshot\         # captures the live tool catalog
 ├── config\opencode-sap\           # SAP launcher + Windows keychain helper
