@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T09:17:53+00:00",
+  "generated_at": "2026-12-03T17:28:45+00:00",
   "servers": [
     {
       "server": "browse",
@@ -8,6 +8,15 @@
       "type": "local",
       "enabled": true,
       "command_kind": "browse.exe",
+      "url_host": ""
+    },
+    {
+      "server": "sap-ui-automation",
+      "harness": "opencode",
+      "source": "opencode.json",
+      "type": "local",
+      "enabled": true,
+      "command_kind": "cmd",
       "url_host": ""
     },
     {
