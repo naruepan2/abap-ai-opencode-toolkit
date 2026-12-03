@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T04:57:35+00:00",
+  "generated_at": "2026-12-03T05:04:14+00:00",
   "skills": [
     {
       "id": "abap-runtime-analysis",
@@ -246,13 +246,13 @@
       "harness": "opencode",
       "path": "~\\.config\\opencode\\skills\\sap-program-register\\SKILL.md",
       "owner": "Pongg",
-      "hash": "82c6d081caab8339b2cdd615ae9678d72d5dc588488f9edbf448df15abd57356",
+      "hash": "e793fcb44c900bbb4f063b3786c6b918908e2848a284fc2483e3a40e81d4d965",
       "desc_chars": 392,
       "description": "Register a new program under an existing SAP project: program folder, manifests, draft spec, changelog, memory card. For a new PROG, preflights the object in SAP (found = report and stop), then asks once for a template: project default, built-in SALV, or blank. One manifest per project; extras stop,",
       "name_in_fm": true,
       "has_desc": true,
       "name_matches_dir": true,
-      "body_lines": 194,
+      "body_lines": 197,
       "status": "new",
       "last_validated": null
     },

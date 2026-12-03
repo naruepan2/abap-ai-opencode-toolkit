@@ -52,7 +52,10 @@ the known object name and project first:
 **Unit of a template = one manifest, not one file.** In
 `Projects/<PROJECT>/templates/prog/`, `template.md` is the manifest; `.abap` files
 and `variants/` are parts declared by it and are never counted as separate
-templates. Preflight before using option 1:
+templates. Preflight before using option 1 — a read-only helper is
+`python scripts\template_gate_check.py Projects/<PROJECT>/templates/prog`
+(`EMPTY`/`ONE` exit 0, `ORPHAN`/`MULTIPLE` exit 1; it only counts manifests and
+never picks one):
 
 | Found | Action |
 |---|---|
