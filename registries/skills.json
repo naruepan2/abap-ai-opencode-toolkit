@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T05:09:38+00:00",
+  "generated_at": "2026-12-03T05:16:25+00:00",
   "skills": [
     {
       "id": "abap-runtime-analysis",
@@ -855,36 +855,6 @@
       "body_lines": 284,
       "status": "active",
       "last_validated": "2026-11-13"
-    },
-    {
-      "id": "sap-new-program",
-      "harness": "agents",
-      "path": "~\\.agents\\skills\\sap-new-program\\SKILL.md",
-      "owner": "vendor",
-      "hash": "713aa63b5cf34d370bca16b3ebea33deafa236dc9ddd0228538408662fb4a8ae",
-      "desc_chars": 360,
-      "description": "Scaffold one program record under Projects/<PROJECT>/<PROGRAM>/ - program.yaml, README, changes.md and spec wiring. Use for \"register new program\", \"new Z program\", \"เพิ่มโปรแกรมใหม่\", \"เริ่มโปรแกรมใหม่\". Requires the project record to exist. Asks for every unknown, never guesses a SID, client, tran",
-      "name_in_fm": true,
-      "has_desc": true,
-      "name_matches_dir": true,
-      "body_lines": 160,
-      "status": "new",
-      "last_validated": null
-    },
-    {
-      "id": "sap-new-project",
-      "harness": "agents",
-      "path": "~\\.agents\\skills\\sap-new-project\\SKILL.md",
-      "owner": "vendor",
-      "hash": "11e92d01bebfbb7e800620095175fc56701169da53a2a5c9cfc032239f99eba9",
-      "desc_chars": 339,
-      "description": "Scaffold one project record under Projects/<PROJECT>/ - project.yaml, README and an optional prog-template/ starter folder. Use for \"register new project\", \"onboard project\", \"เพิ่มโปรเจคใหม่\". Asks for every unknown, never guesses a SID or client, never creates a program, never connects to SAP, nev",
-      "name_in_fm": true,
-      "has_desc": true,
-      "name_matches_dir": true,
-      "body_lines": 74,
-      "status": "new",
-      "last_validated": null
     },
     {
       "id": "sap-object-documenter",
