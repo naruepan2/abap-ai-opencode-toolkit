@@ -1,6 +1,6 @@
 ---
 name: sap-project-register
-description: Register a new SAP project in the OpenCode workspace: project folder, manifests, README/AGENTS, archive/sandbox, portfolio INDEX, optional disabled MCP profile. Use for "register new project", "onboard project". Asks for every unknown; never creates a program, deploys, or connects to SAP.
+description: Register a new SAP project in the OpenCode workspace: project folder, manifests, README/AGENTS, archive/sandbox, portfolio INDEX, optional disabled MCP profile, and an empty project-wide PROG template folder (one template.md manifest). Use for "register new project", "onboard project". Asks for every unknown; never creates a program, deploys, or connects to SAP.
 ---
 
 # SAP project register
@@ -38,6 +38,13 @@ Only when the folder does not exist. If it exists, stop and tell the user to use
   `transport: none`, `archive: _archive`, `sandbox: _sandbox`, `scope: project`.
 - `_archive/README.md`, `_sandbox/README.md` — one line each. No shared
   archive/sandbox under `Projects`.
+- `templates/prog/README.md` — the project-wide PROG template folder. Create it
+  with the README only; ask **one** question: "มี PROG template กลางของ project ไหม?".
+  If yes, the user places one manifest (`template.md`) plus its `.abap` parts here.
+  If no, leave the folder empty — the program skill falls back to the built-in SALV.
+  Never copy a template in, never choose one for the user, and never create an
+  empty `template.md`. Record the answer and the folder path in the project
+  README and `AGENTS.md` §Conventions with a date.
 
 ## INDEX and MCP profile
 

@@ -1,6 +1,6 @@
 ---
 name: sap-program-register
-description: Register a new program under an existing SAP project: program folder, manifests, draft spec, changelog, memory card. For a new PROG object, asks once which template to use (existing SE38 template, bundled YSMILE SALV, or plain class-first). Use for "register new program", "new program folder", "new Z program". Asks for every unknown; never creates a project, deploys, or connects to SAP.
+description: Register a new program under an existing SAP project: program folder, manifests, draft spec, changelog, memory card. For a new PROG, preflights the object in SAP (found = report and stop), then asks once for a template: project default, built-in SALV, or blank. One manifest per project; extras stop, never auto-repaired. Use for "register new program", "new program folder", "new Z program".
 ---
 
 # SAP program register
@@ -21,52 +21,63 @@ and stop on a blocker. Batch answers only if the user asks for it. Never guess a
 program name, purpose, FS, or domain set. If the project folder does not exist,
 stop and tell the user to run `sap-project-register` first.
 
-### Object lookup (read-only)
-
-After the object name is known, follow "Object lookup" in the shared contract:
-run `python scripts\tools_now.py` from the toolkit repo, confirm the project's
-system/client, then use that project's live `arc1-*` engine (never hardcode an
-engine name):
-
-- `SAPSearch(searchType="tadir_lookup", names=[<name>], objectTypes=[<types>])`
-  for existence and package.
-- `SAPTransport(action="list")` (then `get` if needed) for the TR holding it.
-
-Report the result, then continue with Transport below. If the engine is not live,
-the call fails, or the result is inconclusive, ask the user — never say "does not
-exist" and never invent a package or TR.
-
-### Object type and template gate — new PROG only
+### Object name and lookup — new PROG only
 
 Do not run this gate when explaining, modifying, or migrating an existing report.
-For a **new** object, ask **one** question unless the answer is already in the
-conversation, and restate the known object name first:
+Reuse the name from the invocation or the conversation. If no name is known, ask
+it with **one** question before anything else, then look it up.
 
-> ประเภท object ใหม่คืออะไร?
-> 1. `PROG` + มี template เดิมใน SE38 — ระบุชื่อโปรแกรม template
-> 2. `PROG` + ใช้ Built-in YSMILE SALV template
-> 3. `PROG` + ไม่ใช้ SALV — report แบบ class-first ธรรมดา
-> 4. `CLAS` / `FUNC` / อื่น ๆ — ไม่ต้องเลือก template
-> 5. `RAP` — ไม่ต้องเลือก template
+After the name is known, follow "Object lookup" in the shared contract: run
+`python scripts\tools_now.py`, confirm the project's system/client, and use that
+project's live `arc1-*` engine (never hardcode an engine name) for
+`SAPSearch(searchType="tadir_lookup", ...)` and `SAPTransport(action="list")`.
 
-Record `object_type` and `template` in `reports/DECISIONS.md` (a `D-xx` row) and
-one line in the program README. Do **not** add a field to `program.yaml`.
+- **Found:** report package, TR, object type and source location, then **stop** —
+  do not ask the remaining registration questions and do not create a folder.
+- **Not found:** continue with the template gate below.
+- **Lookup failed / no logon / engine unavailable / unclear:** stop and ask the
+  user. Never claim "does not exist" from a failed or empty search.
 
-- **Option 1** — search only sources genuinely available: the project's live
-  ADT/MCP engine, a workspace export, or source the user supplied. If the name
-  is not found, or no SAP-capable tool exists, stop and offer option 2 or a
-  corrected name. Never silently switch to the built-in. After two failed
-  lookups, ask for an export or accept option 2. Never claim "does not exist"
-  from a failed call.
-- **Option 2** — load `references/salv-template/template.md`, then read all five
-  base `.abap` files as one version-consistent set. Scan comments/descriptions,
-  build the hook map (`_S01`, `handle_pbo`, `handle_pai`, `start`, `select_data`,
-  `process_data`, `display_alv`) before writing business logic. Read a variant
-  only for the feature it supplies; never copy demo row conditions. If any
-  required source is unavailable, say so — never report a full scan.
+### Template gate — new PROG only
+
+Ask **one** question unless the answer is already in the conversation, and restate
+the known object name and project first:
+
+> ประเภท object ใหม่คืออะไร? เลือก template:
+> 1. `PROG` — Project as Default (template กลางของ project)
+> 2. `PROG` — Built-in SALV Template
+> 3. `PROG` — Blank Template (class-first, ไม่ใช้ SALV)
+> 4. `CLAS` / `FUNC` / `RAP` — ไม่ต้องเลือก template
+
+**Unit of a template = one manifest, not one file.** In
+`Projects/<PROJECT>/templates/prog/`, `template.md` is the manifest; `.abap` files
+and `variants/` are parts declared by it and are never counted as separate
+templates. Preflight before using option 1:
+
+| Found | Action |
+|---|---|
+| 0 manifest, folder has only `README.md` | Ask one question: place the manifest yourself (stop and wait), use an existing SE38 template (name it), or use the built-in SALV. Never switch silently. |
+| 0 manifest, `.abap` files present | Ask which file is the entry; offer to write `template.md` from the answer (needs permission). Stop until resolved. |
+| 1 manifest | Read it, then read every declared `.abap` as one version-consistent set. If a declared part is missing, stop and report it — never say the scan was complete. |
+| 2+ manifests | **Stop.** List name/version/mtime for each and ask the user to choose one, move the extras to `Projects/<PROJECT>/_archive/` himself, or use the built-in SALV. Never delete, rename or move user files; never pick by mtime. |
+
+Record `object_type` and `template` (and the chosen manifest) in
+`reports/DECISIONS.md` as one `D-xx` row and one line in the program README. Do
+**not** add a field to `program.yaml`.
+
+- **Option 1** — use the project manifest; if it is empty or absent, apply the
+  preflight table above. After two failed attempts to obtain a template, ask the
+  user for an export or offer option 2 explicitly.
+- **Option 2** — load `~/.config/opencode/skills/sap-program-register/references/salv-template/template.md`
+  (source copy: `config/opencode-skills/sap-program-register/references/salv-template/`),
+  then read all five base `.abap` files as one version-consistent set. Scan
+  comments/descriptions, build the hook map (`_S01`, `handle_pbo`, `handle_pai`,
+  `start`, `select_data`, `process_data`, `display_alv`) before writing business
+  logic. Read a variant only for the feature it supplies; never copy demo row
+  conditions.
 - **Option 3** — plain class-first report: thin `PROG` shell, no new
   `FORM`/`PERFORM`, business logic in classes, value-based tests.
-- **Options 4-5** — no template gate; continue normally.
+- **Option 4** — no template gate; continue normally.
 
 Scope note: use the same `L1`/`L2`/`G` decision as
 [prog-local-class-methodology.md](../auto-abap-delivery/references/prog-local-class-methodology.md).
@@ -85,8 +96,9 @@ Read `allowed_packages` from the project's `project.yaml`.
   — and use the answer for this program only. Do **not** edit the project's
   `project.yaml`; that belongs to `sap-project-register`. Record the value and its
   source in `reports/DECISIONS.md` (e.g. `D-02`).
-- If the lookup already returned a package and a TR, reuse them — ask only for
-  what is still missing.
+- When the lookup found the object, registration already stopped — do not reach
+  this section. For a new object, `allowed_packages` decides the package question
+  as below.
 - If it is `$TMP` only: do **not** ask about a TR. Set `transport: none` and note in
   `AGENTS.md` that the program uses `$TMP` and needs no transport.
 - Otherwise ask with the `question` tool: "มี TR (ระบุหมายเลข)" / "ยังไม่มี TR —
