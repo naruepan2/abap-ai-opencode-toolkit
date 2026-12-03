@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T05:04:14+00:00",
+  "generated_at": "2026-12-03T05:07:32+00:00",
   "skills": [
     {
       "id": "abap-runtime-analysis",
@@ -276,13 +276,13 @@
       "harness": "opencode",
       "path": "~\\.config\\opencode\\skills\\sap-project-register\\SKILL.md",
       "owner": "Pongg",
-      "hash": "28f9d8af026680dc3280109f6e6182b314e206f762668cac6f7aa1749e4e1485",
+      "hash": "2af67424c031316085b426eda76d94a691ff377688503cf9475444e1b8feea20",
       "desc_chars": 364,
       "description": "Register a new SAP project in the OpenCode workspace: project folder, manifests, README/AGENTS, archive/sandbox, portfolio INDEX, optional disabled MCP profile, and an empty project-wide PROG template folder (one template.md manifest). Use for \"register new project\", \"onboard project\". Asks for ever",
       "name_in_fm": true,
       "has_desc": true,
       "name_matches_dir": true,
-      "body_lines": 82,
+      "body_lines": 83,
       "status": "new",
       "last_validated": null
     },
