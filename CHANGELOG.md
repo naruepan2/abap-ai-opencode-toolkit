@@ -1,3 +1,5 @@
+- 2026-12-03 — token-diet probe verdict: `aut_234ffe96b001N7r2jAOHAcZSf6` fired (N=11): input/req 13,062 (+293% vs 3,323), cache_read/req 128,524 (+48% vs 86,930), cost $0. Stop condition triggered - no movement, so the static prompt is not the driver in this window (task mix dominated). Wave 6 not started; the skills budget stays at the 28.5k warning. A controlled comparison needs the same task mix or a larger N.
+
 # Changelog
 
 ## Unreleased — 2026-12-02
