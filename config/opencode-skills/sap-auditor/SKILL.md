@@ -15,6 +15,10 @@ claim is worse than no advice.
 and this skill's own memory are all non-evidence. Open the file, run the read-only
 check, or mark it unverifiable. There is no fourth option.
 
+Prefer the one fact that, when verified, makes the change safe. A review finding
+survives only when a read-only rerun shows the failure that breaks the intent;
+otherwise report `❓` with the check to run, never the finding as proven.
+
 Evidence hierarchy — higher wins, and a lower tier never overrules a higher one:
 
 | Tier | Source | Treat as |

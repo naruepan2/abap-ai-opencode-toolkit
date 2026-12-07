@@ -5,6 +5,7 @@
 - Risk 25-54: Delivery Lead/Developer, Test Engineer, Independent Auditor.
 - Risk 55-100: add Requirement Analyst, SAP/Clean Core Architect, Integration/Performance specialist, and developers by independent workstream, maximum seven active roles.
 - One production object has exactly one writer. Auditor is read-only. Tester cannot weaken expected results.
+- Go deep before fan-out: one coordinator verifies the result end-to-end first; only then split independent read-only checks. Encode a state rule (for example one writer per object) as a check or test, not only as prose.
 
 ## Engineering loop
 `Understand -> design tests -> characterize/reproduce -> implement minimum change -> syntax/activate -> focused tests -> repair -> regression -> ATC -> audit -> evidence -> checkpoint`.
