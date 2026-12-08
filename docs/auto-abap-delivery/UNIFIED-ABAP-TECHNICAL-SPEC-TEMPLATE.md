@@ -51,6 +51,29 @@ numbersections: false
 - **Assumption:** Working premise without sufficient direct evidence. State validation and impact if false.
 - **Unknown / Open Decision:** Missing evidence or decision requiring an owner.
 
+## 1.4 Solution Context Diagram
+
+Retain this subsection when the solution boundary, external actors, SAP applications, or connected systems require clarification. Generate one high-level diagram only. Do not include methods, fields, or low-level technical objects.
+
+**AI diagram instruction:** Generate a Mermaid `flowchart LR` showing the primary user or calling system, the solution boundary, principal entry point, main processing component, data source, persistence target, and external dependencies. Use exact verified object names where available. Mark proposed or assumed components in the node label.
+
+```mermaid
+flowchart LR
+  USER["{{User or calling system}}"] --> ENTRY["{{Entry point}}"]
+  subgraph SOLUTION["{{ABAP solution boundary}}"]
+    ENTRY --> APP["{{Application component}}"]
+    APP --> DATA["{{Data access component}}"]
+    APP --> OUTPUT["{{Output, service, or consumer}}"]
+  end
+  DATA --> SOURCE[("{{SAP data source or released API}}")]
+  APP --> CONFIG["{{Configuration provider, if applicable}}"]
+  APP --> EXT["{{External dependency, if applicable}}"]
+```
+
+**Diagram narrative:** {{Summarize the system boundary and the most important interactions in 2-4 sentences. Do not merely repeat node labels.}}
+
+
+
 # 2. Technical Object and Component Structure
 
 ## 2.1 Technical Object Inventory
@@ -71,6 +94,34 @@ numbersections: false
 
 {{Describe callers, consumed APIs/CDS entities, custom tables, configuration providers, shared classes, services, jobs, roles, and downstream consumers. Mention only dependencies verified or proposed for this solution.}}
 
+## 2.4 Component and Dependency Diagram
+
+Retain this subsection when three or more technical components or dependencies must be understood together. Prefer this diagram over an oversized dependency table.
+
+**AI diagram instruction:** Generate a Mermaid `flowchart TB` that groups objects by technical layer: Consumer or UI, Entry Point, Application Logic, Data Access, Persistence, Service Exposure, and Configuration. Show only material dependencies. Label arrows with the interaction type such as `calls`, `reads`, `writes`, `exposes`, or `configures`.
+
+```mermaid
+flowchart TB
+  subgraph UI["Consumer / User Interaction"]
+    U1["{{Selection Screen, ALV, Fiori Elements, or API Consumer}}"]
+  end
+  subgraph APP["Application Layer"]
+    A1["{{Program, class, or behavior pool}}"]
+    A2["{{Domain or helper component}}"]
+  end
+  subgraph DATA["Data and Persistence Layer"]
+    D1["{{CDS entity, repository class, or API}}"]
+    D2[("{{Table or persistence entity}}")]
+  end
+  U1 -->|"invokes"| A1
+  A1 -->|"delegates"| A2
+  A2 -->|"reads"| D1
+  A2 -->|"writes, if applicable"| D2
+```
+
+**Diagram narrative:** {{Explain the responsibility boundaries, important coupling, and any dependency that affects activation, transport, authorization, or testing.}}
+
+
 # 3. Processing and Application Logic Design
 
 ## 3.1 End-to-End Processing Flow
@@ -82,6 +133,32 @@ numbersections: false
 5. {{Apply calculations, mapping, validation, or behavior logic.}}
 6. {{Persist changes when applicable.}}
 7. {{Return output and controlled messages.}}
+
+### 3.1.1 Processing Flow Diagram
+
+Retain this diagram when the main flow contains meaningful decisions, alternative modes, save behavior, retries, or error paths. Omit it for a trivial linear flow already clear from the numbered list.
+
+**AI diagram instruction:** Generate a Mermaid `flowchart TD`. Use decision nodes only for real branches evidenced by source or approved design. Include validation, authorization, configuration or mode resolution, data access, processing, optional persistence, output, and controlled error termination. Limit the diagram to approximately 8-15 nodes; split complex mode-specific flows into a separate diagram under section 3.2.
+
+```mermaid
+flowchart TD
+  START(["Start / request received"]) --> VALIDATE["Validate input"]
+  VALIDATE --> VALID{"Input valid?"}
+  VALID -- "No" --> ERROR["Return controlled message"]
+  VALID -- "Yes" --> AUTH["Perform authorization check"]
+  AUTH --> ALLOWED{"Authorized?"}
+  ALLOWED -- "No" --> ERROR
+  ALLOWED -- "Yes" --> MODE["Resolve configuration and processing mode"]
+  MODE --> READ["Read required data"]
+  READ --> PROCESS["Apply mapping, calculation, and rules"]
+  PROCESS --> SAVE{"Persistence required?"}
+  SAVE -- "Yes" --> PERSIST["Validate and persist changes"]
+  SAVE -- "No" --> OUTPUT["Prepare output or response"]
+  PERSIST --> OUTPUT
+  OUTPUT --> END(["End"])
+```
+
+**Diagram narrative:** {{Explain the principal decision points and identify which paths are Verified Fact, Proposed Design, or Assumption.}}
 
 ## 3.2 Processing Modes and Execution Variants
 
@@ -129,6 +206,26 @@ Retain this subsection only when the solution creates, changes, or deletes persi
 | Audit fields | {{Created/updated by/date/time ownership}} |
 | Recovery | {{Retry, restart, compensation, manual procedure}} |
 
+## 4.4 Data Flow or Data Model Diagram
+
+Retain one of the following diagram types when data lineage, transformation, RAP composition, or persistence ownership is not clear from the mapping tables. Do not generate both unless each answers a distinct question.
+
+**AI diagram instruction:**
+- Use Mermaid `flowchart LR` for data lineage from source to transformation to output or persistence.
+- Use Mermaid `erDiagram` only for actual entities and verified relationships or cardinalities.
+- For RAP, include root, child, projection, behavior, service definition, and service binding only when those objects exist or are explicitly proposed.
+- Do not infer cardinality from naming conventions. Mark unverified cardinality as an open decision outside the diagram.
+
+```mermaid
+flowchart LR
+  S1[("{{Source table, CDS entity, or API}}")] --> ACCESS["{{Access component}}"]
+  ACCESS --> MAP["{{Mapping and calculation}}"]
+  MAP --> RESULT["{{Output structure or projection}}"]
+  MAP --> TARGET[("{{Persistence target, if applicable}}")]
+```
+
+**Diagram narrative:** {{Describe authoritative sources, transformation ownership, unit/currency semantics, and persistence ownership.}}
+
 # 5. User Interaction and Service Exposure
 
 Retain only the subsections applicable to the verified or proposed technical architecture.
@@ -171,6 +268,34 @@ Retain only the subsections applicable to the verified or proposed technical arc
 ## 5.4 Fiori Elements, API, Interface, and Event Exposure
 
 {{Document material selection fields, line items, facets, actions, navigation, value help, API contract, authentication, idempotency, retry, and monitoring only when actually used.}}
+
+## 5.5 Interaction or Service Sequence Diagram
+
+Retain this subsection when sequence and ownership across a user interface, service, application logic, framework, and persistence layer are important. Typical cases include editable ALV save, RAP action/save sequence, API calls, background handoff, or error propagation.
+
+**AI diagram instruction:** Generate a Mermaid `sequenceDiagram` using exact component names. Show one representative scenario, not every possible path. Include transaction or commit ownership when data changes. Use `alt`, `opt`, or `loop` only when supported by evidence or approved design.
+
+```mermaid
+sequenceDiagram
+  actor User as {{User or calling system}}
+  participant UI as {{Selection Screen / ALV / Fiori Elements / API}}
+  participant APP as {{Program / Application Class / Behavior Pool}}
+  participant DATA as {{Repository / CDS / Released API}}
+  participant DB as {{Persistence / RAP Framework}}
+  User->>UI: {{Start action or submit request}}
+  UI->>APP: {{Normalized request}}
+  APP->>APP: {{Validate and authorize}}
+  APP->>DATA: {{Read or execute operation}}
+  DATA-->>APP: {{Typed result}}
+  opt {{Data change is required}}
+    APP->>DB: {{Persist through defined transaction owner}}
+    DB-->>APP: {{Save result}}
+  end
+  APP-->>UI: {{Result and controlled messages}}
+  UI-->>User: {{Display response}}
+```
+
+**Diagram narrative:** {{State transaction ownership, authorization timing, error propagation, and any framework-managed step.}}
 
 # 6. Configuration and Rule Management
 
@@ -251,6 +376,36 @@ Allowed test statuses are **Planned**, **Executed-Passed**, **Executed-Failed**,
 
 ## Appendix A. AI Document Generation Rules
 
+### A.1 Diagram Selection and Generation Rules
+
+1. Generate a diagram only when it communicates architecture, dependency, flow, data lineage, transaction ownership, or interaction sequence more clearly than prose or a table.
+2. Select diagrams by evidence and complexity, not by ABAP Classic or RAP classification alone.
+3. A typical document should contain **1-3 diagrams**. Use more only when the solution has materially distinct runtime paths or interfaces.
+4. Preferred diagram order:
+   - **Solution Context Diagram** for boundaries and external actors.
+   - **Component and Dependency Diagram** for technical structure.
+   - **Processing Flow Diagram** for decisions and execution paths.
+   - **Data Flow or Data Model Diagram** for lineage, transformation, and entity relationships.
+   - **Interaction or Service Sequence Diagram** for runtime calls and transaction ownership.
+5. Every diagram must have a descriptive heading and a short narrative explaining its technical significance.
+6. Use exact verified object names. If a node represents a Proposed Design or Assumption, include `[Proposed]` or `[Assumption]` in its label. Do not place an unmarked assumption in a diagram.
+7. Do not infer classes, APIs, RAP objects, relationships, cardinalities, calls, commits, locks, or authorization paths from naming conventions alone.
+8. Keep diagrams readable in a portrait Word page: approximately 8-15 nodes, short labels, and no source-code statements inside nodes. Split large diagrams by responsibility or scenario.
+9. Avoid duplicating a table line by line. The diagram should show relationships or sequence; tables should retain detailed attributes.
+10. Use Mermaid syntax that is supported by the selected renderer. Validate every Mermaid block before document conversion.
+11. For Word/PDF publication, render Mermaid to SVG or high-resolution PNG before conversion. Preserve the Mermaid source in Markdown as the source of truth.
+12. Remove unused diagram subsections and all example Mermaid blocks before publication.
+
+### A.2 Diagram Evidence and Caption Convention
+
+Use the following caption pattern below each rendered diagram:
+
+`Figure {{section.figure-number}} — {{Descriptive title}}. Evidence: {{Verified Fact / Proposed Design / Assumption}}. Source: {{objects, configuration, runtime evidence, or approved design reference}}.`
+
+When a diagram combines evidence states, state them in the narrative and mark individual proposed or assumed nodes in the diagram.
+
+### A.3 General Document Generation Rules
+
 1. Build the Architecture Profile before selecting document sections.
 2. Select sections by detected capability, not by a single Classic-versus-RAP label.
 3. Always keep: Executive Technical Summary, Solution Structure, End-to-End Processing Design, Data Design, Security, Performance, Transport, Verification, Open Technical Items, and References.
@@ -263,3 +418,23 @@ Allowed test statuses are **Planned**, **Executed-Passed**, **Executed-Failed**,
 10. Remove examples, unused rows, instructions, and every `{{...}}` token before publishing.
 11. Do not copy full source code. Use concise signatures, mappings, decision tables, and short critical snippets only when necessary.
 12. Update Word fields and visually inspect every DOCX/PDF page after conversion.
+
+
+## Appendix B. Mermaid-to-Word Publishing Guidance
+
+Markdown and Word do not render Mermaid identically. Use the following publishing model:
+
+1. AI generates and validates Mermaid source in the Markdown document.
+2. A build step extracts each Mermaid block into a `.mmd` file.
+3. Mermaid CLI (`mmdc`) renders each diagram to SVG for Microsoft Word or to PNG when SVG compatibility is constrained.
+4. The build step replaces or supplements the Mermaid block with the rendered image and a figure caption.
+5. Pandoc converts the processed Markdown using the approved Word reference document.
+6. The generated DOCX and PDF are visually inspected for label size, page width, clipping, and grayscale readability.
+
+Recommended render characteristics:
+
+- Use SVG when the target Microsoft Word version handles SVG reliably.
+- For PNG, use a minimum width of approximately 1,600-2,000 pixels for a full-page technical diagram.
+- Use a light background and restrained SAP-blue/neutral-gray palette suitable for print and PDF.
+- Keep labels concise; place detailed explanations in the diagram narrative.
+- Do not rely on color alone to communicate evidence status or decision paths.
