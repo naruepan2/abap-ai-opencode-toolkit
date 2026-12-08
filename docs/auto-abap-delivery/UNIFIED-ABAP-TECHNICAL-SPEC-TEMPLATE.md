@@ -51,28 +51,42 @@ numbersections: false
 - **Assumption:** Working premise without sufficient direct evidence. State validation and impact if false.
 - **Unknown / Open Decision:** Missing evidence or decision requiring an owner.
 
-## 1.4 Solution Context Diagram
+## 1.4 Solution Architecture Diagram
 
-Retain this subsection when the solution boundary, external actors, SAP applications, or connected systems require clarification. Generate one high-level diagram only. Do not include methods, fields, or low-level technical objects.
+Retain this diagram as the preferred baseline for every non-trivial solution. A solution is non-trivial when it contains at least three material technical components, multiple layers, persistent updates, more than one processing mode, an external API or BAPI, RAP behavior, editable interaction, background processing, or explicit transaction handling.
 
-**AI diagram instruction:** Generate a Mermaid `flowchart LR` showing the primary user or calling system, the solution boundary, principal entry point, main processing component, data source, persistence target, and external dependencies. Use exact verified object names where available. Mark proposed or assumed components in the node label.
+**AI architecture instruction:** Generate one Mermaid `flowchart TB` that shows the consumer or triggering actor, technical entry point, presentation or service layer, application or domain logic, data access or integration layer, persistence target, relevant configuration, and authorization mechanism. Use exact verified SAP object names when available. Label proposed and assumed nodes with `[Proposed]` or `[Assumption]`. Show transaction ownership when persistent data is changed. Omit methods, fields, minor helper classes, and technical objects that do not materially affect the architecture. Use approximately 6-15 nodes.
 
 ```mermaid
-flowchart LR
-  USER["{{User or calling system}}"] --> ENTRY["{{Entry point}}"]
-  subgraph SOLUTION["{{ABAP solution boundary}}"]
-    ENTRY --> APP["{{Application component}}"]
-    APP --> DATA["{{Data access component}}"]
-    APP --> OUTPUT["{{Output, service, or consumer}}"]
+flowchart TB
+  subgraph CONSUMER["Consumer and Entry Point"]
+    USER["{{User or calling system}}"]
+    ENTRY["{{Selection Screen / Fiori Elements / API / Job}}"]
   end
-  DATA --> SOURCE[("{{SAP data source or released API}}")]
-  APP --> CONFIG["{{Configuration provider, if applicable}}"]
-  APP --> EXT["{{External dependency, if applicable}}"]
+  subgraph APPLICATION["Application Layer"]
+    CONTROLLER["{{Program / Controller / Behavior Pool}}"]
+    DOMAIN["{{Application or domain component}}"]
+  end
+  subgraph ACCESS["Data Access and Integration"]
+    DATA["{{Repository / CDS / Released API / BAPI}}"]
+    CONFIG["{{Configuration provider, if applicable}}"]
+    AUTH["{{AUTHORITY-CHECK / DCL / RAP authorization}}"]
+  end
+  subgraph PERSISTENCE["Persistence and External Dependencies"]
+    DB[("{{Table / RAP persistence entity}}")]
+    EXTERNAL["{{External SAP or non-SAP system, if applicable}}"]
+  end
+  USER -->|"initiates"| ENTRY
+  ENTRY -->|"delegates or exposes"| CONTROLLER
+  CONTROLLER -->|"coordinates"| DOMAIN
+  CONTROLLER -->|"authorizes"| AUTH
+  DOMAIN -->|"reads/calls"| DATA
+  DOMAIN -->|"uses rules"| CONFIG
+  DATA -->|"reads/writes"| DB
+  DATA -->|"integrates"| EXTERNAL
 ```
 
-**Diagram narrative:** {{Summarize the system boundary and the most important interactions in 2-4 sentences. Do not merely repeat node labels.}}
-
-
+**Diagram narrative:** {{Explain the solution boundary, responsibility of each layer, material dependencies, authorization path, and transaction ownership in 2-4 sentences. Identify any Proposed Design or Assumption shown in the diagram.}}
 
 # 2. Technical Object and Component Structure
 
@@ -94,37 +108,13 @@ flowchart LR
 
 {{Describe callers, consumed APIs/CDS entities, custom tables, configuration providers, shared classes, services, jobs, roles, and downstream consumers. Mention only dependencies verified or proposed for this solution.}}
 
-## 2.4 Component and Dependency Diagram
+## 2.4 Detailed Dependency Diagram (Optional)
 
-Retain this subsection when three or more technical components or dependencies must be understood together. Prefer this diagram over an oversized dependency table.
-
-**AI diagram instruction:** Generate a Mermaid `flowchart TB` that groups objects by technical layer: Consumer or UI, Entry Point, Application Logic, Data Access, Persistence, Service Exposure, and Configuration. Show only material dependencies. Label arrows with the interaction type such as `calls`, `reads`, `writes`, `exposes`, or `configures`.
-
-```mermaid
-flowchart TB
-  subgraph UI["Consumer / User Interaction"]
-    U1["{{Selection Screen, ALV, Fiori Elements, or API Consumer}}"]
-  end
-  subgraph APP["Application Layer"]
-    A1["{{Program, class, or behavior pool}}"]
-    A2["{{Domain or helper component}}"]
-  end
-  subgraph DATA["Data and Persistence Layer"]
-    D1["{{CDS entity, repository class, or API}}"]
-    D2[("{{Table or persistence entity}}")]
-  end
-  U1 -->|"invokes"| A1
-  A1 -->|"delegates"| A2
-  A2 -->|"reads"| D1
-  A2 -->|"writes, if applicable"| D2
-```
-
-**Diagram narrative:** {{Explain the responsibility boundaries, important coupling, and any dependency that affects activation, transport, authorization, or testing.}}
-
+Retain a separate detailed dependency diagram only when the Solution Architecture Diagram would become unreadable or when activation, transport, package, or reuse dependencies require a more detailed view. Do not duplicate the Solution Architecture Diagram. If retained, group objects by package or layer and label only material `calls`, `reads`, `writes`, `exposes`, or `configures` relationships.
 
 # 3. Processing and Application Logic Design
 
-## 3.1 End-to-End Processing Flow
+## 3.1 End-to-End Processing Description
 
 1. {{Initialize defaults or receive the request.}}
 2. {{Validate input and authorization.}}
@@ -134,33 +124,46 @@ flowchart TB
 6. {{Persist changes when applicable.}}
 7. {{Return output and controlled messages.}}
 
-### 3.1.1 Processing Flow Diagram
+## 3.2 Runtime and Program Flow Diagram
 
-Retain this diagram when the main flow contains meaningful decisions, alternative modes, save behavior, retries, or error paths. Omit it for a trivial linear flow already clear from the numbered list.
+Retain this diagram as the preferred baseline when the solution has multiple runtime phases, processing modes, validation or authorization decisions, editable interaction, RAP operations, API or BAPI calls, persistent changes, commit or rollback handling, retry, recovery, or material error paths. A trivial linear utility may omit the diagram when the omission is stated in generation notes.
 
-**AI diagram instruction:** Generate a Mermaid `flowchart TD`. Use decision nodes only for real branches evidenced by source or approved design. Include validation, authorization, configuration or mode resolution, data access, processing, optional persistence, output, and controlled error termination. Limit the diagram to approximately 8-15 nodes; split complex mode-specific flows into a separate diagram under section 3.2.
+**AI runtime-flow instruction:** Generate a Mermaid `flowchart TD`. Start with the actual runtime trigger. Show validation and authorization in the verified execution order. Show only material decisions. Identify the responsible component in a node label when responsibility is ambiguous. Separate read processing from persistent changes. Show commit, rollback, retry, or recovery when evidenced. End with a controlled output, response, or error. Use approximately 8-18 nodes. Split materially different modes into a Processing Mode Diagram instead of overloading the main flow.
 
 ```mermaid
 flowchart TD
-  START(["Start / request received"]) --> VALIDATE["Validate input"]
-  VALIDATE --> VALID{"Input valid?"}
-  VALID -- "No" --> ERROR["Return controlled message"]
-  VALID -- "Yes" --> AUTH["Perform authorization check"]
-  AUTH --> ALLOWED{"Authorized?"}
+  START(["{{Runtime trigger}}"])
+  INPUT["{{Receive input or request}}"]
+  VALIDATE["{{Validate input}}"]
+  VALID{"Input valid?"}
+  AUTH["{{Perform authorization check}}"]
+  ALLOWED{"Authorized?"}
+  MODE["{{Resolve processing mode}}"]
+  READ["{{Read required data}}"]
+  PROCESS["{{Apply processing and mapping}}"]
+  WRITE{"Persistent change required?"}
+  SAVE["{{Validate and persist changes}}"]
+  COMMIT{"Save successful?"}
+  OUTPUT["{{Prepare output or response}}"]
+  ROLLBACK["{{Rollback or recovery handling}}"]
+  ERROR["{{Return controlled error}}"]
+  END(["End"])
+  START --> INPUT --> VALIDATE --> VALID
+  VALID -- "No" --> ERROR
+  VALID -- "Yes" --> AUTH --> ALLOWED
   ALLOWED -- "No" --> ERROR
-  ALLOWED -- "Yes" --> MODE["Resolve configuration and processing mode"]
-  MODE --> READ["Read required data"]
-  READ --> PROCESS["Apply mapping, calculation, and rules"]
-  PROCESS --> SAVE{"Persistence required?"}
-  SAVE -- "Yes" --> PERSIST["Validate and persist changes"]
-  SAVE -- "No" --> OUTPUT["Prepare output or response"]
-  PERSIST --> OUTPUT
-  OUTPUT --> END(["End"])
+  ALLOWED -- "Yes" --> MODE --> READ --> PROCESS --> WRITE
+  WRITE -- "No" --> OUTPUT
+  WRITE -- "Yes" --> SAVE --> COMMIT
+  COMMIT -- "Yes" --> OUTPUT
+  COMMIT -- "No" --> ROLLBACK --> ERROR
+  OUTPUT --> END
+  ERROR --> END
 ```
 
-**Diagram narrative:** {{Explain the principal decision points and identify which paths are Verified Fact, Proposed Design, or Assumption.}}
+**Diagram narrative:** {{Explain the runtime trigger, major decision points, component ownership, persistence boundary, success path, and controlled error path. Identify unverified paths as Assumption or Open Decision.}}
 
-## 3.2 Processing Modes and Execution Variants
+## 3.3 Processing Modes and Execution Variants
 
 Retain this subsection only when execution is routed by report option, user action, entity type, interface message, job parameter, or another explicit processing mode.
 
@@ -168,13 +171,30 @@ Retain this subsection only when execution is routed by report option, user acti
 |---|---|---|---|
 | {{Mode identifier}} | {{Source}} | {{Distinct logic}} | {{Layout, response, table update}} |
 
-## 3.3 Validation and Calculation Rules
+### 3.3.1 Processing Mode Diagram (Optional)
+
+Retain this diagram when three or more modes use materially different data sources, methods, outputs, or persistence paths. Group modes that share the same technical pattern instead of creating one branch for every radio button or action.
+
+```mermaid
+flowchart LR
+  ENTRY["{{Entry point}}"] --> MODE{"{{Selected processing mode}}"}
+  MODE --> M1["{{Display-only modes}}"] --> P1["{{Read and prepare output}}"]
+  MODE --> M2["{{Update modes}}"] --> P2["{{Validate and persist}}"]
+  MODE --> M3["{{Document-creation modes}}"] --> P3["{{Call BAPI / API}}"]
+  P1 --> RESULT["{{Common output or response}}"]
+  P2 --> RESULT
+  P3 --> RESULT
+```
+
+**Diagram narrative:** {{Explain how modes are grouped, what differs technically, and which flow owns output, persistence, or external document creation.}}
+
+## 3.4 Validation and Calculation Rules
 
 | ID | Rule / condition | Implementation point | Result / message |
 |:---:|---|---|---|
 | TR-001 | {{Validation or calculation}} | {{Method, event, RAP validation, CDS expression}} | {{Result or controlled error}} |
 
-## 3.4 Error and Exception Management
+## 3.5 Error and Exception Management
 
 {{Describe expected validation messages, exception boundaries, technical root-cause preservation, application/job/integration logging, and user-safe responses.}}
 
@@ -378,23 +398,21 @@ Allowed test statuses are **Planned**, **Executed-Passed**, **Executed-Failed**,
 
 ### A.1 Diagram Selection and Generation Rules
 
-1. Generate a diagram only when it communicates architecture, dependency, flow, data lineage, transaction ownership, or interaction sequence more clearly than prose or a table.
-2. Select diagrams by evidence and complexity, not by ABAP Classic or RAP classification alone.
-3. A typical document should contain **1-3 diagrams**. Use more only when the solution has materially distinct runtime paths or interfaces.
-4. Preferred diagram order:
-   - **Solution Context Diagram** for boundaries and external actors.
-   - **Component and Dependency Diagram** for technical structure.
-   - **Processing Flow Diagram** for decisions and execution paths.
-   - **Data Flow or Data Model Diagram** for lineage, transformation, and entity relationships.
-   - **Interaction or Service Sequence Diagram** for runtime calls and transaction ownership.
-5. Every diagram must have a descriptive heading and a short narrative explaining its technical significance.
-6. Use exact verified object names. If a node represents a Proposed Design or Assumption, include `[Proposed]` or `[Assumption]` in its label. Do not place an unmarked assumption in a diagram.
+1. Generate a diagram only when it communicates architecture, runtime flow, dependency, data lineage, transaction ownership, or interaction sequence more clearly than prose or a table.
+2. A typical document should contain **2-3 diagrams**. Use more only when the solution has materially distinct runtime paths, interfaces, or data models.
+3. For a non-trivial solution, generate diagrams in this priority order:
+   1. **Solution Architecture Diagram** for boundaries, layers, dependencies, security, and persistence.
+   2. **Runtime and Program Flow Diagram** for execution order, decisions, persistence, and error handling.
+   3. **Interaction or Save Sequence Diagram** when call order and transaction ownership matter.
+   4. **Data Flow or Data Model Diagram** when lineage, transformation, or entity relationships are not clear from tables.
+   5. **Processing Mode Diagram** when multiple modes have materially different technical paths.
+4. The first two diagrams are the preferred baseline for non-trivial solutions. A baseline diagram may be omitted only when the solution is sufficiently simple and the omission is stated in generation notes.
+5. A separate Detailed Dependency Diagram is optional and must not duplicate the Solution Architecture Diagram.
+6. Use exact verified object names. Mark Proposed Design and Assumption nodes explicitly.
 7. Do not infer classes, APIs, RAP objects, relationships, cardinalities, calls, commits, locks, or authorization paths from naming conventions alone.
-8. Keep diagrams readable in a portrait Word page: approximately 8-15 nodes, short labels, and no source-code statements inside nodes. Split large diagrams by responsibility or scenario.
-9. Avoid duplicating a table line by line. The diagram should show relationships or sequence; tables should retain detailed attributes.
-10. Use Mermaid syntax that is supported by the selected renderer. Validate every Mermaid block before document conversion.
-11. For Word/PDF publication, render Mermaid to SVG or high-resolution PNG before conversion. Preserve the Mermaid source in Markdown as the source of truth.
-12. Remove unused diagram subsections and all example Mermaid blocks before publication.
+8. Keep each diagram readable on a portrait Word page: approximately 6-15 architecture nodes or 8-18 flow nodes. Split large diagrams by responsibility or scenario.
+9. Every retained diagram requires a descriptive heading, figure caption, evidence source, and 2-4 sentence technical narrative.
+10. Validate Mermaid syntax before conversion and remove unused sample diagrams before publication.
 
 ### A.2 Diagram Evidence and Caption Convention
 
@@ -408,7 +426,7 @@ When a diagram combines evidence states, state them in the narrative and mark in
 
 1. Build the Architecture Profile before selecting document sections.
 2. Select sections by detected capability, not by a single Classic-versus-RAP label.
-3. Always keep: Executive Technical Summary, Solution Structure, End-to-End Processing Design, Data Design, Security, Performance, Transport, Verification, Open Technical Items, and References.
+3. Always keep: Technical Solution Overview, Technical Object and Component Structure, Processing and Application Logic Design, Data Access and Persistence Design, Security, Performance, Transport, Verification, Open Technical Items, and References.
 4. Include Classic UI topics only when report events, selection-screen processing, Dynpro, ALV, or GUI dependencies exist.
 5. Include RAP topics only when CDS-based RAP objects, behavior, EML, service exposure, or Fiori Elements are evidenced or proposed.
 6. Include Persistence and Transaction Behavior whenever create/update/delete exists, regardless of Classic or RAP.
