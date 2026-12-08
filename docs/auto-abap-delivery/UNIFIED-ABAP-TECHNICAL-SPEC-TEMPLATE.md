@@ -414,6 +414,14 @@ Allowed test statuses are **Planned**, **Executed-Passed**, **Executed-Failed**,
 9. Every retained diagram requires a descriptive heading, figure caption, evidence source, and 2-4 sentence technical narrative.
 10. Validate Mermaid syntax before conversion and remove unused sample diagrams before publication.
 
+### A.1.1 Diagram style (house default)
+
+- Put a frontmatter `config` block in every diagram: `theme: base`, `fontFamily: "Segoe UI, Tahoma, sans-serif"`, `fontSize: "13px"`, SAP-blue border `#1f5fa8` on `#eef3f8` fill, line `#5b6b7c`; for flowcharts set `htmlLabels: false` (Word-safe), `curve: basis`, and modest `nodeSpacing` / `rankSpacing`.
+- One restrained palette per document: `classDef term` = white fill + SAP-blue border (persisted entities), `ext` = light gray fill + dashed gray border (external systems), `stop` = the same dashed gray (error or stop nodes).
+- Use two or three classDef types per diagram, not a colour per node; never let colour alone carry evidence status.
+- Keep node labels as `OBJECT<br/>type · role` and edge labels as relationship verbs (`calls`, `reads`, `writes`, `exposes`, `draft`).
+- Separate logical node groups with one blank line in the Mermaid source.
+
 ### A.2 Diagram Evidence and Caption Convention
 
 Use the following caption pattern below each rendered diagram:
