@@ -22,6 +22,7 @@ Never store passwords, tokens, tickets, private keys, or client secrets. Store a
 - Ask one evidence-backed question at a time; give your recommended answer and its trade-off with every question.
 - Investigate discoverable facts instead of asking. Record a reversible assumption with its validation and rollback, and expose it in the approval.
 - Material ambiguity gets one question; an authority decision goes to the Decision Inbox; a safety blocker pauses the run with no write.
+- Channel: a clear choice set (2-3 options, yes/no, object pick) → Question UI when the harness has it, always with a free-text answer; explanation or open-ended discussion → chat; nobody present (unattended) → Decision Inbox plus a safe pause, never a popup.
 
 ## Test and runtime capability checks
 During live discovery verify whether the MCP surface can create/update class test includes and run ABAP Unit, and whether service-binding publish/OData preview is available. Record `UNAVAILABLE` rather than inferring from object type. A missing runner is a tooling-evidence limitation, not permission to create a permanent test driver. Capture the AUnit runner result and the exact test location in the capability snapshot.
