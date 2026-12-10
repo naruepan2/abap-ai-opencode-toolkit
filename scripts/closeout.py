@@ -310,6 +310,7 @@ def find_table(tables, *required):
 
 
 def front_matter(text):
+    text = text.lstrip("\ufeff")
     if not text.startswith("---"):
         return {}
     end = text.find("\n---", 3)
