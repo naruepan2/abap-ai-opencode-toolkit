@@ -451,9 +451,13 @@ def check_changelog(findings, warnings, spec):
                          "no table (Ver / Date / TR / Scope / What changed / Verified)"))
         return None
     headers, rows = table
+    # A Markdown table may have ragged rows (older rows kept a narrower shape).
+    # Pad them so a widened header does not hide history from the check.
+    width = len(headers)
+    rows = [row + [""] * (width - len(row)) if len(row) < width else row
+            for row in rows]
     ver_at = headers.index("ver")
-    versions = [row[ver_at].strip() for row in rows
-                if len(row) == len(headers) and row[ver_at].strip()]
+    versions = [row[ver_at].strip() for row in rows if row[ver_at].strip()]
     if not versions:
         findings.append((ISSUE, "changelog", "the table has no rows"))
         return None
