@@ -6,6 +6,7 @@
 - Risk 55-100: add Requirement Analyst, SAP/Clean Core Architect, Integration/Performance specialist, and developers by independent workstream, maximum seven active roles.
 - One production object has exactly one writer. Auditor is read-only. Tester cannot weaken expected results.
 - Go deep before fan-out: one coordinator verifies the result end-to-end first; only then split independent read-only checks. Encode a state rule (for example one writer per object) as a check or test, not only as prose.
+- Team value = independent_workstreams + specialist_need + context_isolation + parallelism + independent_verification − coupling − merge_risk − shared_state_risk − token_cost. Pick the smallest topology with positive value: T0 single agent, T1 writer + read-only auditor, T2 writer + at most three read-only specialists + auditor. Multi-writer is never the default.
 
 ## Engineering loop
 `Understand -> design tests -> characterize/reproduce -> implement minimum change -> syntax/activate -> focused tests -> repair -> regression -> ATC -> audit -> evidence -> checkpoint`.

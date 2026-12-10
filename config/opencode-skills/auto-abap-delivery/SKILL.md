@@ -27,7 +27,7 @@ After Spec, plan, and Autonomy Envelope approval, resolve interaction policy usi
 ## Workflow
 
 1. **Discover safely**: inspect the live MCP/tool surface and SAP target read-only. Never trust a remembered tool list. Load [capability-and-intake.md](references/capability-and-intake.md).
-2. **Draft the assignment**: gather outcome, landscape, object/package/TR, scope, acceptance criteria, test permissions, and production boundary. Ask only what tools and SAP metadata cannot establish.
+2. **Draft the assignment**: gather outcome, landscape, object/package/TR, scope, acceptance criteria, test permissions, and production boundary. Grill progressively: ask one evidence-backed question at a time, each with a recommended answer and its trade-off; ask only what tools and SAP metadata cannot establish.
 3. **Resolve architecture and guardrails**: determine ECC, S/4HANA, ABAP Cloud, Clean Core, released API, authorization, client, LUW, lock, performance, transport, and observability controls. Load [sap-guardrails.md](references/sap-guardrails.md).
 4. **Resolve methodology**: select profile A Classic, B Cloud-ready Classic, C RAP/ABAP Cloud, or D approved Classic Bridge before any object design. Classify dependencies on the target system; unknown blocks write. Load [methodology-resolution.md](references/methodology-resolution.md).
 5. **Assess trust and qualification**: load [trust-and-qualification.md](references/trust-and-qualification.md), classify unqualified/qualified/critical scope, and resolve the effective mode.
