@@ -6,7 +6,8 @@
 >
 > Four rules:
 > 1. One todo = one verifiable unit (~15–45 min, at most one artifact). "Read the FS"
->    is not a todo; "confirm all 12 FS rules map to a method" is.
+>    is not a todo; "confirm all 12 FS rules map to a method" is. Every todo names the
+>    REQ/AC it advances, or `CR:` when no REQ covers it.
 > 2. Approve the plan once. Only leaving the approved scope needs another approval.
 > 3. The plan is a hypothesis. When a todo proves it wrong, revise — do not push
 >    through.
