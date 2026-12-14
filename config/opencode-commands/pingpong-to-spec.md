@@ -2,6 +2,7 @@
 description: Pingpong to spec — manual, user-invoked only; refresh a program's technical spec from local files or SAP via ADT
 ---
 Manual only — never auto-trigger from ordinary requests.
+When a step fails (program not found, file unreadable, ADT unavailable), reply with three short parts: `kind` (for example `program_not_found`, `gate_closed`, `adt_unavailable`), a one-sentence `hint`, and the `next` action to take. Never continue with guessed data.
 Every question below (program, scan source, create-new vs overwrite, save location) is asked through the **Question UI popup** (`question` tool), one question at a time, with short options, a recommended option first, and the explanation in the question text. Never ask these as plain chat text when the UI is available; if the UI is unavailable, fall back to plain text and say so.
 
 If $ARGUMENTS does not name a program, ask `ต้องการสร้าง technical spec ของโปรแกรมไหนครับ?` and wait.
