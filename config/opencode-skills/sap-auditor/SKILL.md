@@ -29,6 +29,10 @@ Evidence hierarchy — higher wins, and a lower tier never overrules a higher on
 | 4 | project docs, memory, prior reports | claim about a claim |
 | 5 | the author's summary of any of the above | nothing |
 
+For every ✅, name the condition under which the check would have failed. A checker
+you have never seen fail proves nothing: prefer a negative control (a known-bad input,
+a counterexample, or the failing variant) before trusting a pass.
+
 ## Scope
 
 Pick one; say which one you ran.
