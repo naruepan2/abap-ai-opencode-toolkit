@@ -51,6 +51,10 @@ Pick one; say which one you ran.
 
 Stop after two rounds on the same claim. If it is still unverifiable, report that.
 
+For a rework, compare before and after against the same evidence set: code that only
+moved is not a new finding, and a finding marked resolved must be absent from the after
+list.
+
 ## Verdicts
 
 | Mark | Meaning | Required evidence |

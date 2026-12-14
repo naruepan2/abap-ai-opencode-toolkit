@@ -15,7 +15,8 @@ Identify new program, change to an existing object, explanation/review, or runti
 issue. For development establish expected behavior, inputs, outputs, authorization,
 error handling, data volume, execution context (dialog/background/API), and acceptance
 checks. Ask only for requirements that change the design; separate user requirements
-from assumptions and unresolved decisions.
+from assumptions and unresolved decisions. Keep a short assumption register:
+assumption → why needed → impact if false → validation.
 
 For any SAP-connected operation, including reads, use the exact system and client the
 user explicitly confirmed in this session. Reuse that confirmation for later work on
@@ -34,7 +35,9 @@ those fields changes.
 
 For existing code read the target, its callers and dependencies first. Verify object
 names, signatures, data elements, DDIC fields, released-API state and release
-availability against the connected system, not memory. Prefer reuse of a suitable
+availability against the connected system, not memory. For a large object, read its
+outline first and open only the units the change needs; never load a whole
+multi-thousand-line include into context. Prefer reuse of a suitable
 standard or custom capability or supported extension point when evidence shows it
 fits. Keep SAP standard source unmodified.
 
@@ -119,6 +122,10 @@ For local source use an available linter. Look for a project-local `node_modules
 first, then an existing command; if absent, ask before installing. Prefer a local dev
 dependency, never download silently, and do not alter `abaplint.json` without approval.
 Preserve the configured syntax version and rule IDs.
+
+Delivery rule: no ABAP change is delivery-ready without lint or syntax evidence. If no
+linter is available, record the gap and the strongest alternative check; never report
+unlinted code as clean.
 
 For live objects read back the saved source/state, run syntax checks, then activate in
 dependency order only after approval. Run ABAP Unit or the requested report/UI/integration

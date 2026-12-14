@@ -37,6 +37,8 @@ deviation blocks `READY_FOR_UAT`.
 ## Per-object verification matrix
 Never claim solution-wide ATC/test success from partial coverage. For each object record syntax/activation/test/ATC state as `PASS`, `FINDINGS`, `NOT_REPORTED`, `NOT_SUPPORTED`, `NOT_RUN`, or `STALE`, with reason and alternative check. Name every `NOT_REPORTED`/`NOT_SUPPORTED` object in the summary.
 
+Multi-engine gate: when several engines are requested (syntax, ATC, abaplint, ABAP Unit), an engine that did not complete is `NOT_RUN`/`UNAVAILABLE` for the whole gate; never average it into a pass.
+
 Explicit state values: ABAP Unit not executed is `NOT_RUN_BY_AUNIT_TOOL`, never PASS and never a reason to create a permanent test-driver program — supply compensating focused evidence instead. ATC with `processed = 0` is `NOT_REPORTED`, not a pass. An active but unpublished service binding yields no OData/Fiori runtime success evidence; the terminal state stays `READY_FOR_MANUAL_TEST`.
 
 ## Repository and terminal-state gates
@@ -46,4 +48,4 @@ After uncertain create/activation, reconcile TADIR into `ABSENT`/`PARTIAL`/`GHOS
 Map a free-form owner statement to the named checks it closes (`confirmed_checks`) and list what it does not confirm (authorization-negative, full data reconciliation, performance, service runtime). Recalculate the terminal state from remaining criteria; general confirmation never overrides missing evidence.
 
 ## Post-run evidence and learning candidates
-Before completion produce `docs/evidence/<run-id>/RUN_EVIDENCE.md` and `evidence-manifest.yaml` as the minimum package (delivery, verification, spec/decision, agent-performance layers). With no approved Spec, label Observed-Run Evidence and state that full specification conformance cannot be confirmed. Record learning candidates with observation, evidence, proposed destination, confidence, and `pending_human_review`; never auto-promote them into SKILL.md, agent, policy, or project memory.
+Before completion produce `docs/evidence/<run-id>/RUN_EVIDENCE.md` and `evidence-manifest.yaml` as the minimum package (delivery, verification, spec/decision, agent-performance layers). The package maps every changed object to its TR and local file; an unmapped object is an explicit `evidence_gap`, never silent. With no approved Spec, label Observed-Run Evidence and state that full specification conformance cannot be confirmed. Record learning candidates with observation, evidence, proposed destination, confidence, and `pending_human_review`; never auto-promote them into SKILL.md, agent, policy, or project memory.

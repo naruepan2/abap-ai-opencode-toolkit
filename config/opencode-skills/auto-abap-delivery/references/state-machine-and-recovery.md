@@ -15,6 +15,8 @@ Replay: reads/tests without side effects may repeat. Source write requires hash 
 
 Retry budget by failure class: deterministic syntax/unit failures have a small bounded budget after evidence; environment/auth/timeouts get at most one or two after a capability re-check; ambiguous business behaviour, irreversible actions, transport/release and production get zero autonomous retries. This budget never overrides tier-3 absolutes; exhaustion means `BLOCKED`, not wider permission.
 
+Before restoring or replaying a source, read the object's version history through ADT and diff the candidate version against the current source; restore only as a forward write under CAS.
+
 ## State-changing call contract
 For every create/edit/activate, persist an `action_contract`: `command_id`, `intended_object`, `intended_action`, preconditions (source hash, SID/client, transport/lock), expected postconditions, and `reconciliation_required`. A success message is a claim; read back source, active/inactive state, object inventory and postconditions before accepting it. Per-type postconditions are in [repository-reliability.md](repository-reliability.md).
 

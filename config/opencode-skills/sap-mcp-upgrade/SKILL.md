@@ -71,6 +71,7 @@ found by discovery (below) and added only with approval.
 | `open-computer-use` | npm global, unpinned (1.1.6) | `https://registry.npmjs.org/open-computer-use/latest` | github.com/iFurySt/open-computer-use; a service-only restart may leave it disabled — close/reopen the app |
 | `windows-mcp` (disabled) | uv tool, unpinned (0.9.0) | `https://pypi.org/pypi/windows-mcp/json` | github.com/CursorTouch/Windows-MCP; OpenCode 2.4.0 rejects its MCP handshake |
 | `browse` | self-updating CLI (`browse --version`) + npm `@opencode/browse` | `browse status`, Anomaly release channel | github.com/anomalyco/browse |
+| `sap-ui-automation` (`servers.sap-ui-automation`, disabled) | npx, unpinned (`sap-ui-automation`) | `https://registry.npmjs.org/sap-ui-automation/latest` | github.com/DidroAI/sap-ui-mcp |
 | `opencode_console`, `browser`, built-ins | none | n/a | github.com/anomalyco/opencode |
 
 One package can back several MCP entries (e.g. `ai-dev-*`). Upgrade the package
@@ -318,3 +319,4 @@ machine — refresh the baseline in the same change.
 - apply a new upgrade while `RESTART_PENDING` is unresolved
 - clear a pending-restart flag before verification actually passed
 - leave a task-scoped server enabled after the task
+- install `@latest` or an unread version: resolve an explicit version or the compatible range, read the changelog, then install
