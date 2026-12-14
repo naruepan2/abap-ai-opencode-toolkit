@@ -4,6 +4,9 @@
 > Purpose: know which agent/skill/command we may edit and which are vendor copies that stay read-only.
 > Rule: never edit a vendor file in place (global `AGENTS.md`; D-25 in `docs/memory-decisions.md:69`).
 > A vendor skill can still be **used**; ownership only decides who may change it.
+> **Maintenance rule:** update this file in the same change whenever a skill, agent or
+> command is added, removed, renamed or moved (any harness, any root), and re-date the
+> snapshot. A stale map is worse than none.
 
 ## How this is classified
 
