@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T05:40:27+00:00",
+  "generated_at": "2026-12-16T09:31:00+00:00",
   "servers": [
     {
       "server": "browse",
@@ -74,7 +74,7 @@
       "url_host": ""
     },
     {
-      "server": "ai-dev-ds4-100",
+      "server": "ai-dev-luf-100",
       "harness": "opencode",
       "source": "opencode.json",
       "type": "local",
@@ -83,7 +83,7 @@
       "url_host": ""
     },
     {
-      "server": "ai-dev-ds4-900",
+      "server": "ai-dev-luf-900",
       "harness": "opencode",
       "source": "opencode.json",
       "type": "local",

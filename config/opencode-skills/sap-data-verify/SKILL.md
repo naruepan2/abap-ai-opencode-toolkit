@@ -227,7 +227,7 @@ per profile:
   (set 2026-11-18). ARC-1 posture prints `data=false sql=false`. Re-probe; do not assume.
 - Credentials come from Windows Credential Manager via `store-sap-secret.ps1`. Never put a
   password in `opencode.json` and never type one into chat.
-- Two write-armed ai-dev instances (`ai-dev-ds4-100`, `ai-dev-sus-100`) also mount
+- Two write-armed ai-dev instances (`ai-dev-luf-100`, `ai-dev-sus-100`) also mount
   `run_query` / `get_table_contents`, but they are not ARC-1 and do not honour these flags.
   Do not use them to route around a closed ARC-1 gate.
 - To open a gate: ask first, edit the target entry's `environment` in `opencode.json`,
