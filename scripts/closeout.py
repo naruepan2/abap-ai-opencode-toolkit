@@ -203,6 +203,11 @@ def check_plan(findings, warnings, card):
     plan_ref = grab_field(card["lines"], "Plan")
     if not plan_ref or norm(plan_ref) in {"none", "na", "tbd"}:
         return None
+    quoted = re.match(r"`([^`]+)`", plan_ref.strip())
+    if quoted:
+        plan_ref = quoted.group(1).strip()
+    else:
+        plan_ref = re.sub(r"\s*\([^)]*\)\s*$", "", plan_ref).strip()
     base = ""
     match = re.search(r"Working directory:\s*`([^`]+)`", card["text"])
     if match:

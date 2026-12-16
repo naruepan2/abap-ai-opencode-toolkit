@@ -151,6 +151,22 @@ Gates:
 - Stop if any required answer is blank, a file would be overwritten, a domain
   name does not resolve, or permission for an outside folder is missing.
 
+Structure rules (both skills):
+
+- Names are SAP identifiers: the project code is short and uppercase, and the
+  program folder is the SAP object name, uppercase with no spaces. A display name
+  (`Salesforce Interface`) is not a folder name: stop and ask.
+- The program root holds contract files only (`README.md`, `AGENTS.md`,
+  `program.yaml`, `spec.md`, `CHANGELOG.md`, `plan-*.md`, `spec/`, `reports/`).
+  Build scripts, live-source dumps, JSON extracts and caches belong in `_work/`
+  (one-line README) or the project `_sandbox/`. A local source mirror is optional
+  and is named in the program README.
+- Every FS file lives in `spec/source/`; with no FS, a one-line README there keeps
+  `fs_file: none` defined. With several FS docs, `spec/FS_INDEX.md` is the read map
+  and `fs_file` may name the directory together with the set's `fs_version`.
+- Memory-card pointers are absolute paths in backticks and hold nothing but the
+  path; put status (`draft`, `approved`) on the next line.
+
 ## Unregistration contract — shared by both unregister skills
 
 The two skills `sap-project-unregister` and `sap-program-unregister` use this

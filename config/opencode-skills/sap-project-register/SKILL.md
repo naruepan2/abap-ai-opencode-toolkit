@@ -24,8 +24,9 @@ project.
 
 ## Create — `Projects/<PROJECT>/`
 
-Only when the folder does not exist. If it exists, stop and tell the user to use
-`sap-program-register` for a program inside it.
+Only when the folder does not exist. If it exists, switch to §Verify or repair
+below instead of scaffolding twice (and use `sap-program-register` for a program
+inside it).
 
 - `README.md` — System, Code client, Test client, Transport (`none`), and a Programs
   list (empty at first). Use `Projects/README.md` §"Project README template".
@@ -66,6 +67,23 @@ Only when the folder does not exist. If it exists, stop and tell the user to use
   daemon. Toggling the switch in the OpenCode UI changes the running daemon's state
   only — it is not written back to the file and is lost on restart. Do not enable
   during registration.
+
+## Verify or repair an existing project
+
+Read-only first. Report one table (`item | expected | found`) for:
+
+- `project.yaml`: `project`, `system`, `code_client`, `test_client`,
+  `allowed_packages`, `transport`, `archive`, `sandbox`, `scope`. Report a missing
+  `allowed_packages` and a legacy `owner` or non-`none` project transport; never
+  add or drop a field without approval.
+- `README.md`: System table and Programs list. `AGENTS.md`: Scope, System,
+  Programs, Conventions, Deploy, Session start.
+- `_archive/README.md`, `_sandbox/README.md`, `templates/prog/README.md`, and the
+  project row in portfolio `INDEX.md`.
+
+Repair only the rows the user approves, one at a time; keep every other byte.
+Never rename the project folder or rewrite a program's manifest here. After a
+repair run `registry_check.py --refresh` and `closeout.py`.
 
 ## Verify
 

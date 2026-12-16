@@ -111,7 +111,7 @@ Read `allowed_packages` from the project's `project.yaml`.
 
 ## Create — `Projects/<PROJECT>/<PROGRAM>/`
 
-Only when the folder does not exist.
+Only when the folder does not exist. If it exists, switch to §Verify or repair.
 
 - `README.md` — one-line purpose, Status, Pointers, Test focus.
 - `AGENTS.md` — program scope, System (with the transport or "$TMP — no
@@ -134,7 +134,16 @@ Only when the folder does not exist.
 - `spec/source/` — copy the supplied FS here. It is immutable; a new FS is a new
   file plus a new `fs_version`. Set `fs_version` to the `V<n>` token in the file
   name — closeout warns when they disagree. Do not rename the FS to make them match.
+  Always create the folder: with no FS add a one-line `README.md` so `fs_file: none`
+  is defined. Several FS docs: add `spec/FS_INDEX.md` as the read map and point
+  `fs_file` at the directory with the set's `fs_version`. An FS outside
+  `spec/source/` is reported, never kept.
 - `reports/DECISIONS.md` — header plus `D-01` recording the scaffold decision.
+- Keep the root to the contract files. Build scripts, live-source dumps, JSON
+  extracts and caches go under `_work/` (one-line README) or the project
+  `_sandbox/`; `__pycache__` never stays.
+- A local source mirror is optional: SAP is the source authority. If the user
+  wants one, name the folder in the program README (`src/` or `_work/src/`).
 
 ## INDEX and project README
 
@@ -175,8 +184,32 @@ five-item multi-select:
 Prefill the recommendation from the purpose the user already gave. Every name
 must resolve under `workspace/memory/knowledge/*.md`; `memory_check.py` reports an
 unknown name as an issue. Fill `FS`, `Change type`, `Production`, `Target`,
-`Approved scope`, `Stop condition`, `Plan`. Then run
+`Approved scope`, `Stop condition`, `Plan`. Every pointer (`Working directory`,
+`Plan`, spec, reports) is an absolute path in backticks with no status text inside
+the value: `closeout.py` resolves a relative pointer against `Working directory`,
+but a trailing `(draft, not approved)` makes it unreadable. Put the status on the
+next line. Then run
 `python scripts\specs_sync.py --write` from the toolkit repo.
+
+## Verify or repair an existing program
+
+Read-only first. Report one table (`item | expected | found`):
+
+- required files: `README.md`, `AGENTS.md`, `program.yaml`, `spec.md`,
+  `CHANGELOG.md`, `reports/DECISIONS.md`, `spec/source/` (FS or its README);
+- `program.yaml` fields from §Create (`kind`, `object_count`, `complexity`,
+  `changelog`, `fs`, `fs_version` included);
+- folder name = SAP object name, and the memory card `<program>.md` exists;
+- the INDEX row and the project README §Programs line;
+- root hygiene (contract files only) and FS location.
+
+Repair only approved rows, one at a time. Derive `kind`/`object_count`/
+`complexity` with the same rules as §Create and record an override in
+`reports/DECISIONS.md`. Never rewrite an old CHANGELOG row, an FS file, or a spec
+requirement here. A naming mismatch is one approved change covering the folder,
+INDEX row, README link, memory card, `program.yaml` paths and the spec mirror.
+Then run `specs_sync.py --write`, `closeout.py --project <PROJECT>/<PROGRAM>`,
+`memory_check.py --brief` and `registry_check.py --check --brief`.
 
 ## Verify
 
