@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T09:31:00+00:00",
+  "generated_at": "2026-12-16T09:38:56+00:00",
   "skills": [
     {
       "id": "abap-runtime-analysis",
@@ -141,7 +141,7 @@
       "harness": "opencode",
       "path": "~\\.config\\opencode\\skills\\sap-data-verify\\SKILL.md",
       "owner": "Pongg",
-      "hash": "74d9c7fe8e542589d53de14374ae720c03354e1b100c897b5b6e481c688f2abe",
+      "hash": "c97d5dcea58187ba7abd3dc910929d5860b50c89c3f35b36483eda455a2598ed",
       "desc_chars": 496,
       "description": "Verify ABAP/Fiori-OData data via real rows (ARC-1), Clean-Core-first. Prefer C1/C2-released CDS (I_SalesDocument) over VBAK; check SAPRead(type=API_STATE). SAPQuery needs SAP_ALLOW_FREE_SQL=true; SAPRead TABLE_CONTENTS/TABLE_QUERY needs SAP_ALLOW_DATA_PREVIEW=true. Gate closed: STOP, explain both fl",
       "name_in_fm": true,

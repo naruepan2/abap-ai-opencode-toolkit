@@ -11,7 +11,7 @@ facts in one command.
 
 | Claim | Verdict | Evidence |
 |---|---|---|
-| Tool names collide | No | OpenCode names a tool `<server>_<tool>` and keeps `-`, so `arc1-ds4-100_SAPRead` is unique. Verified against the live catalog: no duplicate name. |
+| Tool names collide | No | OpenCode names a tool `<server>_<tool>` and keeps `-`, so `arc1-luf-100_SAPRead` is unique. Verified against the live catalog: no duplicate name. |
 | The servers share state | No | One process per server. Caches, locks and HTTP clients are per process. |
 | A read can return source written by another engine | No, with one window | ARC-1 revalidates every cached read with the object's ETag (`src/cache/caching-layer.ts:141-153`), so a source read after a foreign write fetches the new text. The exception is ARC-1's own 120 s post-activation window (`ACTIVATION_FRESH_MS`). |
 | Two engines can corrupt one object by writing at the same time | No | ADT serialises writes: lock, `PUT` with `lockHandle`, unlock (`src/adt/crud.ts:67-83`); the loser's 423 is read as a lock-handle failure (`src/adt/errors.ts:771`). |

@@ -218,7 +218,7 @@ Appendix O is the generic upstream shape. On this machine ARC-1 is launched by
 `~/.config/opencode/sap/sap-mcp.ps1`, not `npx -y arc-1@latest`, and tools are namespaced
 per profile:
 
-- LUF DS4 read instance: `arc1-ds4-100` → Code Mode `tools["arc1-ds4-100"].SAPRead(...)`
+- LUF DS4 read instance: `arc1-luf-100` → Code Mode `tools["arc1-luf-100"].SAPRead(...)`
 - SUS read instance: `arc1-sus-100` → `tools["arc1-sus-100"].SAPRead(...)`
 - `SAPRead` / `SAPQuery` / `SAPContext` / `SAPDiagnose` names are unchanged inside the namespace.
 - Pick the instance whose system/client matches the object; confirm with
