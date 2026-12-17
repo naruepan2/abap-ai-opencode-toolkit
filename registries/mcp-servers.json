@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T09:38:56+00:00",
+  "generated_at": "2026-12-17T16:24:33+00:00",
   "servers": [
     {
       "server": "browse",
@@ -78,7 +78,7 @@
       "harness": "opencode",
       "source": "opencode.json",
       "type": "local",
-      "enabled": true,
+      "enabled": false,
       "command_kind": "powershell",
       "url_host": ""
     },

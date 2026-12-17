@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T09:38:56+00:00",
+  "generated_at": "2026-12-17T16:24:33+00:00",
   "agents": [
     {
       "id": "abap-auto-delivery-by-pongg",
@@ -151,7 +151,7 @@
       "mode": "",
       "skills": [],
       "description": "Senior SAP ABAP developer for designing, building, and reviewing classic and modern ABAP solutions. Use for SE38 reports, SALV/ALV, forms, classes, function modules, enhancements, CDS, Clean Core, ABAP Cloud, RAP business objects, transport work, and ABAP Unit. Routes each task to the right SAP MCP ",
-      "hash": "ed94ce27886c6318e54837f7182bf200612337c272e99f0adabd3b92f49f8d43",
+      "hash": "ca8025eb3c8ed6dcc6aafd7fb095fe12d9694e614803fa06ba5135cef7b902e2",
       "status": "active",
       "last_validated": "2026-11-13"
     },
