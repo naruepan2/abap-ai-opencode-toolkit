@@ -123,6 +123,15 @@ first, then an existing command; if absent, ask before installing. Prefer a loca
 dependency, never download silently, and do not alter `abaplint.json` without approval.
 Preserve the configured syntax version and rule IDs.
 
+Format before evidence. Normalize every ABAP file you write or patch to the house
+layout, the same rules the SE38 Pretty Printer applies (SAP help, "Features of the
+Pretty Printer"): 2 spaces per nesting level and no tabs, one statement per line,
+uppercase keywords and built-ins, a blank line between processing blocks, no
+trailing whitespace, and short end-of-line comments aligned. Keep the diff minimal:
+never mix a re-indent of untouched lines into a functional change. If the existing
+source was already unformatted, say so and format it as a separate named step. A
+formatting-only diff is not evidence.
+
 Delivery rule: no ABAP change is delivery-ready without lint or syntax evidence. If no
 linter is available, record the gap and the strongest alternative check; never report
 unlinted code as clean.

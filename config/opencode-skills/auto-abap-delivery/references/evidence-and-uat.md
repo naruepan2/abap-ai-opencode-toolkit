@@ -20,6 +20,8 @@ file gates a delivery run; that one consolidates correction rows into knowledge.
 
 Before `READY_FOR_UAT`: all required slices complete; every acceptance criterion maps to fresh automated evidence or explicit manual UAT; no `REWORK`; syntax/activation, focused/regression tests, required ATC/CVA/readiness and guardrails pass or have approved disposition; temporary artifacts are cleaned/disclosed; transport is unreleased.
 
+Formatting gate: the write-set is normalized to the house layout before `READY_FOR_UAT` (the SE38 Pretty Printer rules: 2-space indent, no tabs, one statement per line, uppercase keywords, a blank line between blocks, no trailing whitespace) and the pass is recorded. A formatting-only diff is not evidence: it closes no check and hides none. Pre-existing unformatted source is formatted as a separate named step, keeping the functional diff minimal.
+
 UAT pack: executive summary; approved revisions; changed objects; before/after; acceptance traceability; ABAP Unit/ATC/system cross-check/guardrail results; limitations and residual risk; exact UAT client, scenarios, data, steps and expected results; transport status; rollback/disable approach; evidence index; explicit statement that production action was not performed.
 
 ## Read outcomes and decision coverage
