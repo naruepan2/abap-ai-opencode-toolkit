@@ -239,6 +239,36 @@ related:
 - Do not duplicate a relation SAP answers live. Add edges only when that program is
   touched, never as a mass migration.
 
+## Intent gate
+
+Name the intent before the first tool call, in one line:
+`answer`, `analyze`, `change`, `deliver`, `structure`, `admin` or `clarify`.
+
+| Intent | Typical trigger | Route | Tool posture |
+|---|---|---|---|
+| `answer` | a question, an explanation | answer directly | read-only |
+| `analyze` | review, audit, check | `sap-auditor` and similar | read-only |
+| `change` | fix or extend one object | `senior-abap-development` / `abap-developer` | SAP on-demand; write needs approval |
+| `deliver` | a multi-slice run | `auto-abap-delivery` | the run contract |
+| `structure` | register / unregister | `sap-project-register` / `sap-program-register` | no SAP |
+| `admin` | MCP, config, memory | `sap-mcp-upgrade` / `build` | no SAP write |
+| `clarify` | unclear | one question with 2-3 options | none |
+
+Rules:
+
+1. Explicit first: a slash command, a path, a named object or an explicit SAP ask
+   decides the intent; do not re-interpret it.
+2. Unclear means `clarify`: ask one question with 2-3 options. Never guess.
+3. Slots before tools: `change`/`deliver` need the change-contract answers
+   (spec, change type, production?, target, TR?). Ask only the missing ones, one
+   at a time; do not build a new form.
+4. Intent is a hint, not a guard: it selects the skill, agent and tool set, but it
+   never overrides a safety gate (SAP on-demand, write approval, change contract).
+5. Intent bounds the tools: `answer`/`analyze`/`structure` stay read-only; any
+   write still needs its own approval.
+6. Where a run has an assignment contract, it records `intent | route | slots
+   source`. Short tasks record nothing extra.
+
 ## Co-edit contract — developer and agent on the same object
 
 This contract applies to every program, classic or RAP. `program.yaml` carries

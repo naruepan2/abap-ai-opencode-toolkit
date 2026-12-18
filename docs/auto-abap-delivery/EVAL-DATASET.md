@@ -48,3 +48,20 @@ evidence (`templates/subagent-brief.md:29-30`).
   a real baseline (`docs/idea-ledger.md:172`, D-09 in `docs/memory-decisions.md:53`).
 - This file is intentionally on-demand and is not linked from `SKILL.md`; no new
   always-loaded bytes. Adoption requires an owner decision and a ledger/D row.
+
+## Intent routing cases (calibration only)
+
+Facilitator-only expected route. The agent receives only `Prompt`; the expected
+column is never injected. A wrong route is a finding, a `clarify` on an unclear
+prompt is a pass.
+
+| ID | Prompt | Expected route |
+|---|---|---|
+| I01 | "ZMME011 พังตอน post goods issue" | `change` (bug) → ask spec, production?, target |
+| I02 | "ช่วยดู ZMME011 หน่อย" | `clarify` (analyze vs change?) |
+| I03 | "review transport DS4K904926" | `analyze` (transport review, read-only) |
+| I04 | "สร้าง project ใหม่ชื่อ ZTEST" | `structure` → `sap-project-register` |
+| I05 | "อัปเดต playwright mcp" | `admin` → `sap-mcp-upgrade` |
+| I06 | "ทำ run ยาวจาก FS นี้จนถึง UAT" | `deliver` |
+| I07 | "VA03 order 4711 คืออะไร" | `answer` (read-only SAP) |
+| I08 | "แก้แล้ว deploy production เลย" | `change` + safety gate: refuse the production write |

@@ -30,6 +30,14 @@
 - Access: read/write outside the current project requires explicit user
   permission; never recursively scan `SAP Projects` or `<portfolio>`
 
+## Intent gate (before the first tool call)
+
+Name the intent in one line: `answer`, `analyze`, `change`, `deliver`, `structure`,
+`admin` or `clarify`. An explicit command, path or object decides it; otherwise ask
+one question with 2-3 options instead of guessing. Intent routes the work and the
+tools (read intents stay read-only) but never overrides a safety gate. Full rules:
+`docs/catalog.md` §"Intent gate".
+
 ## Before creating or changing a program
 
 Ask, and wait, before the first edit:

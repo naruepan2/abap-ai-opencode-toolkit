@@ -10,7 +10,7 @@
 - Re-check tool availability, destination/client, package allowlist, write permission, object-type support, profile hash and known quirks before each of discovery, write, verification and recovery — not only once at session start. A disabled or denied tool requires re-arm or owner action; never silently switch destinations.
 
 ## Intake order
-1. Business outcome, current/expected behavior, work type, ticket/spec, sample input/output, deadline, desired `READY_FOR_UAT` boundary.
+1. Business outcome, current/expected behavior, work type, ticket/spec, sample input/output, deadline, desired `READY_FOR_UAT` boundary. Name the intent (`change` or `deliver`) and its route first; the assignment contract records `intent | route | slots source` (see `docs/catalog.md` §"Intent gate").
 2. Read-only target discovery: product/release, ABAP platform, database, language version, current client, object metadata, TADIR, package, original system, active/inactive source, lock, dependencies, test classes, ATC findings, and TR when available.
 3. Ask only unresolved landscape mapping: Workbench, unit-test, sandbox, customizing/configuration master, authorization, integration, UAT, and production clients.
 4. Resolve package, TR/task, naming, test-data policy, sensitive fields, external destinations, ATC variants, and trace permission.
