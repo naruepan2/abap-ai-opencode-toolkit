@@ -144,6 +144,8 @@ Only when the folder does not exist. If it exists, switch to §Verify or repair.
   `_sandbox/`; `__pycache__` never stays.
 - A local source mirror is optional: SAP is the source authority. If the user
   wants one, name the folder in the program README (`src/` or `_work/src/`).
+- `related:` is not written at registration. Add one edge only when a real
+  semantic relation is known, following `docs/catalog.md` §"Relationship contract".
 
 ## INDEX and project README
 
@@ -200,6 +202,9 @@ Read-only first. Report one table (`item | expected | found`):
 - `program.yaml` fields from §Create (`kind`, `object_count`, `complexity`,
   `changelog`, `fs`, `fs_version` included);
 - folder name = SAP object name, and the memory card `<program>.md` exists;
+- `related:` (optional) follows the relationship contract in `docs/catalog.md`:
+  closed vocabulary, `authority: hint`, evidence, and a `verified` date no older
+  than 90 days. Report stale or malformed edges; never treat one as impact proof.
 - the INDEX row and the project README §Programs line;
 - root hygiene (contract files only) and FS location.
 

@@ -216,6 +216,29 @@ Gates:
   --brief`, `specs_sync.py` (check), `closeout.py`, and `tools_now.py` for project
   removal. Report the exact paths removed, the chosen mode, and what remains.
 
+## Relationship contract — `related:` edges in `program.yaml`
+
+`program.yaml` already carries typed pointers (`spec:`, `changelog:`, `decisions:`,
+`memory:`); the field name is the predicate and the value is the target. Keep them
+flat. `related:` is the one optional list for relations SAP cannot answer with a
+live query (where-used, TR contents and package come from SAP):
+
+```yaml
+related:
+  - to: ZMMT014
+    relation: uses
+    evidence: program README (history tables), 2026-12-18
+    verified: 2026-12-18
+    authority: hint
+```
+
+- Closed vocabulary: `uses | implements | replaces | same-topic | depends-on`.
+- `authority` is always `hint`: an edge chooses what to read next; it never proves
+  impact and never authorizes a write. Re-verify in SAP before acting on it.
+- Every edge has `evidence` and a `verified` date; older than 90 days is stale.
+- Do not duplicate a relation SAP answers live. Add edges only when that program is
+  touched, never as a mass migration.
+
 ## Co-edit contract — developer and agent on the same object
 
 This contract applies to every program, classic or RAP. `program.yaml` carries
