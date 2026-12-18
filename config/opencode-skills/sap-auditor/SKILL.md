@@ -33,6 +33,12 @@ For every ✅, name the condition under which the check would have failed. A che
 you have never seen fail proves nothing: prefer a negative control (a known-bad input,
 a counterexample, or the failing variant) before trusting a pass.
 
+Architecture and dependency claims are reported as an explicit node/edge list, not
+prose: nodes are the named objects (program, class, table, CDS view, TR), edges are
+the relations you claim (`calls`, `reads`, `writes`, `transports`, `depends-on`),
+and every edge carries its own evidence (source line, tool result or runtime
+record). An edge without evidence is `UNCLAIMED`, never a conclusion.
+
 ## Scope
 
 Pick one; say which one you ran.
