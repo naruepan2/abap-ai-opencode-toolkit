@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T16:24:33+00:00",
+  "generated_at": "2026-12-18T04:42:24+00:00",
   "skills": [
     {
       "id": "abap-runtime-analysis",
@@ -126,13 +126,13 @@
       "harness": "opencode",
       "path": "~\\.config\\opencode\\skills\\sap-auditor\\SKILL.md",
       "owner": "Pongg",
-      "hash": "1d24bea7f42b81f87bf6e4c75352836d93d4bfd04103c624a8fe852a25ca4daf",
+      "hash": "810997d9d4a3a9530fc3b17f2f0ef8ed474ae97deb62f0861da01b66c6c13d6d",
       "desc_chars": 453,
       "description": "Audit finished work: separate verified fact from confident prose. Every claim gets evidence at file:line and a verdict, then mentor advice (what to fix) and commentator risks (what to watch). Use for \"audit this\", \"ตรวจงาน\", \"is this correct\", \"second opinion\", \"verify these claims\" on any doc, repo",
       "name_in_fm": true,
       "has_desc": true,
       "name_matches_dir": true,
-      "body_lines": 154,
+      "body_lines": 160,
       "status": "new",
       "last_validated": null
     },
@@ -261,13 +261,13 @@
       "harness": "opencode",
       "path": "~\\.config\\opencode\\skills\\sap-program-register\\SKILL.md",
       "owner": "Pongg",
-      "hash": "92f3bcf5b03470b17317aca3bbef8570063a6358e2960d2ec461ea5be40ae760",
+      "hash": "a8384d422f53a699a615f9af0d9cb4d96d8ad4a6de41b612f1394de06a491006",
       "desc_chars": 392,
       "description": "Register a new program under an existing SAP project: program folder, manifests, draft spec, changelog, memory card. For a new PROG, preflights the object in SAP (found = report and stop), then asks once for a template: project default, built-in SALV, or blank. One manifest per project; extras stop,",
       "name_in_fm": true,
       "has_desc": true,
       "name_matches_dir": true,
-      "body_lines": 230,
+      "body_lines": 235,
       "status": "new",
       "last_validated": null
     },
