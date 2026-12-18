@@ -167,7 +167,7 @@ neither route.
 
 ## 5. Recommendation
 
-1. **Keep ai-dev + arc-1 + sap-gui, with scoped roles.** ai-dev owns the edit loop,
+1. **Keep ai-dev + arc-1 + sap-ui-automation, with scoped roles.** ai-dev owns the edit loop,
    the debugger and the frontend/migration jobs; arc-1 owns analysis, DDIC entity
    types, transport lifecycle, abapGit and the data surface. The split is in
    `docs/mcp-orchestration.md` §2.

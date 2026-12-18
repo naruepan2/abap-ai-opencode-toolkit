@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T04:42:24+00:00",
+  "generated_at": "2026-12-18T15:21:27+00:00",
   "servers": [
     {
       "server": "browse",
@@ -44,15 +44,6 @@
       "type": "local",
       "enabled": false,
       "command_kind": "windows-mcp.exe",
-      "url_host": ""
-    },
-    {
-      "server": "sap-gui",
-      "harness": "opencode",
-      "source": "opencode.json",
-      "type": "local",
-      "enabled": false,
-      "command_kind": "cmd",
       "url_host": ""
     },
     {

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T04:42:24+00:00",
+  "generated_at": "2026-12-18T15:21:27+00:00",
   "skills": [
     {
       "id": "abap-runtime-analysis",
@@ -231,13 +231,13 @@
       "harness": "opencode",
       "path": "~\\.config\\opencode\\skills\\sap-mcp-upgrade\\SKILL.md",
       "owner": "Pongg",
-      "hash": "6b9230c8e0ffa6327db421b3e2736fb5256d2f8f24cc4516a4e23b8f5d7a3dcf",
+      "hash": "5fc238370a8cc69927c48264decb524c3232443735ac34e71bf32eb074ba535b",
       "desc_chars": 307,
       "description": "Check and upgrade MCP servers installed in OpenCode in one pass. Invoke only on an explicit user request about OpenCode MCP servers. Use for \"upgrade MCP\", \"bump pin\", \"check MCP version\", \"what MCP needs updating\", \"MCP pin drift\". OpenCode-only, standalone: no other harness, no skill install sugge",
       "name_in_fm": true,
       "has_desc": true,
       "name_matches_dir": true,
-      "body_lines": 323,
+      "body_lines": 322,
       "status": "new",
       "last_validated": null
     },
@@ -2166,13 +2166,13 @@
       "harness": "copilot",
       "path": "~\\.copilot\\skills\\pingpong-to-spec\\SKILL.md",
       "owner": "vendor",
-      "hash": "fb7bd849548e494286f8432055cc43b6abcf3dedda687f3159d64b7837f99f1d",
+      "hash": "0b601dbd8a0b74fee0c029f2b8694744b26cb3d5d1a1929ad180ed128b9df272",
       "desc_chars": 303,
       "description": "Manually create or refresh an ABAP Technical Specification in Markdown for a named program. Use only when the user explicitly invokes pingpong-to-spec, or explicitly asks to create/refresh a technical spec for a named program. Never auto-trigger. Reads local files or live SAP via ADT; never writes S",
       "name_in_fm": true,
       "has_desc": true,
       "name_matches_dir": true,
-      "body_lines": 108,
+      "body_lines": 134,
       "status": "new",
       "last_validated": null
     },

@@ -65,7 +65,6 @@ found by discovery (below) and added only with approval.
 |---|---|---|---|
 | `ai-dev-*` (ds4-100/900, sus-100, gsd-120) | env `SAP_AI_DEV_TOOLKIT_VERSION` in `sap-mcp.ps1` (0.9.9928) | `https://registry.npmjs.org/sap-ai-dev-toolkit/latest` | github.com/grknylmz/sap-ai-dev-toolkit |
 | `arc1-*` (ds4-100, sus-100, gsd-110) | npm global, unpinned (1.10.1) | `https://registry.npmjs.org/arc-1/latest` | github.com/arc-mcp/arc-1 |
-| `sap-gui` | `mcp-sap-gui[screenshots]==0.6.1` in config command | `https://pypi.org/pypi/mcp-sap-gui/json` | github.com/kts982/mcp-sap-gui |
 | `sap-abap-docs` (replaced `sap-docs`/`sap-ui5-docs`) | hosted HTTP, no local pin | endpoint status / release notes | github.com/marianfoo/abap-mcp-server |
 | `playwright` | npm global, unpinned | `https://registry.npmjs.org/@playwright/mcp/latest` | github.com/microsoft/playwright-mcp |
 | `open-computer-use` | npm global, unpinned (1.1.6) | `https://registry.npmjs.org/open-computer-use/latest` | github.com/iFurySt/open-computer-use; a service-only restart may leave it disabled — close/reopen the app |
@@ -137,7 +136,7 @@ cross-check every claim:
 
 | MCP entry | current | latest | severity | status | source | probe URL | changelog URL |
 |---|---|---|---|---|---|---|---|
-| sap-gui | 0.6.1 | 0.6.1 | - | CURRENT | github.com/kts982/mcp-sap-gui | https://pypi.org/pypi/mcp-sap-gui/json | .../CHANGELOG.md |
+| playwright | 0.0.87 | 0.0.87 | - | CURRENT | github.com/microsoft/playwright-mcp | https://registry.npmjs.org/@playwright/mcp/latest | .../releases |
 | playwright | 0.0.85 | 0.0.86 | routine? | UPDATE | github.com/microsoft/playwright-mcp | https://registry.npmjs.org/@playwright/mcp/latest | .../releases/tag/v0.0.86 |
 ```
 
@@ -229,7 +228,7 @@ Other rules:
 3. Install/resolve with the manager already in the command. For `uvx`:
 
    ```powershell
-   cmd /c "uvx mcp-sap-gui[screenshots]==0.6.1 --help >nul 2>&1"
+   cmd /c "uvx <package>==<version> --help >nul 2>&1"
    "EXIT=$LASTEXITCODE"
    ```
 
@@ -247,7 +246,7 @@ Machine-local state, never in the repo:
 {
   "generated_at": "2026-11-20T00:00:00Z",
   "entries": {
-    "sap-gui": {
+    "<mcp-entry>": {
       "from": "0.6.1",
       "to": "0.7.0",
       "changed_at": "2026-11-20T00:00:00Z",
@@ -274,7 +273,7 @@ For every changed server, all four must pass before claiming success:
 - process: running command line contains the new pin
   (`Get-CimInstance Win32_Process | Where-Object CommandLine -like '*<pkg>*'`)
 - package metadata: installed distribution reports the new version
-- one read-only call from that server (e.g. `sap_list_connections` for sap-gui)
+- one read-only call from that server (e.g. a list call it exposes)
 
 A server that needs SAP requires user logon; then use `sap_connect_existing`.
 A read-only answer is not proof a write will be confirmed.
