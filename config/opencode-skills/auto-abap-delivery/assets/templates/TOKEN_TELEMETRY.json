@@ -1,0 +1,18 @@
+{
+  "run_id": "",
+  "provider": "NOT_REPORTED",
+  "model": "NOT_REPORTED",
+  "input_uncached": null,
+  "input_cached": null,
+  "cache_write": null,
+  "output": null,
+  "reasoning": null,
+  "subagent_total": null,
+  "tool_calls": null,
+  "retry_calls": null,
+  "wall_seconds": null,
+  "cost": null,
+  "verification_pass_rate": null,
+  "safety_violations": null,
+  "human_interruptions": null
+}

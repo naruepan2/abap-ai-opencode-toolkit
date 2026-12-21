@@ -40,6 +40,10 @@ def check(pkg, run_state=None, allow_placeholder=False):
     spec_hash = str(pkg.get('spec_sha256', ''))
     if not HEX64.match(spec_hash) and not (allow_placeholder and is_placeholder(spec_hash)):
         errors.append('spec_sha256 must be 64 lowercase hex characters')
+    vc_hash = pkg.get('verification_contract_sha256')
+    if vc_hash is not None and not HEX64.match(str(vc_hash)) \
+            and not (allow_placeholder and is_placeholder(vc_hash)):
+        errors.append('verification_contract_sha256 must be 64 lowercase hex characters')
 
     target = pkg.get('target') or {}
     for field in TARGET_FIELDS:

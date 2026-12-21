@@ -3,6 +3,8 @@
 Resolve the delivery profile before object design. Unknown is not allowed; if a field
 below cannot be established from live evidence, stop and ask.
 
+Route the task to one playbook first: [task-playbooks.md](task-playbooks.md).
+
 ## Profiles
 
 - **A — Classic Standard ABAP**: standard ABAP package; class-first classic objects; disclose Clean Core debt.

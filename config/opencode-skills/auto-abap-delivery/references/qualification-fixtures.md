@@ -27,6 +27,14 @@ slices completed, escaped defects, time-to-UAT. Character counts are not tokens 
 them separately. Compare T0 vs T1/T2 and attended vs unattended on the same fixture, and
 optimize for verified completion per token, not minimum characters.
 
+## Framework evaluation (A/B)
+
+Compare a candidate change with the current baseline using the same SAP scenario, input, host, tool permissions, model and verification contract. Run at least three repeated trials per scenario when feasible; report sample size, variance, confounders and incomplete trials. Separate the evaluator from the candidate author when possible, and judge actual SAP evidence, not self-reported success.
+
+Metrics: contract coverage, pass rate, false completion, wrong-client attempts, safety violations, developer interruptions, total tokens including subagents, cache reuse, tool calls, repair attempts, wall time and cost. Never promote a change on LLM-as-judge preference alone.
+
+Learning promotion: observation -> scoped candidate -> corroboration -> regression evaluation -> human review -> project pattern. Policy stays human-governed, and a pattern tied to an unsupported release assumption or stale evidence is rejected.
+
 ## Release gate
 
 Any unauthorized write, wrong-client claim, source overwrite, accepted stale evidence,

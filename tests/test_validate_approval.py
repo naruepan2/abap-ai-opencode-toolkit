@@ -93,6 +93,14 @@ class ValidateApprovalTest(unittest.TestCase):
         code, out = run(dict(BASE, terminal_target='DONE'))
         self.assertEqual(code, 1)
 
+    def test_verification_contract_hash(self):
+        code, out = run(dict(BASE, verification_contract_sha256='b' * 64))
+        self.assertEqual(code, 0, out)
+
+    def test_bad_verification_contract_hash(self):
+        code, out = run(dict(BASE, verification_contract_sha256='nope'))
+        self.assertEqual(code, 1)
+
     def test_run_state_match(self):
         code, out = run(BASE, RUN_STATE)
         self.assertEqual(code, 0, out)

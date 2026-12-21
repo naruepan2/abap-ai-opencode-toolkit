@@ -8,7 +8,7 @@ if d.get('completed_attended_runs',0)<a.min_runs: reasons.append('insufficient a
 if d.get('uat_first_pass_rate',0)<a.min_uat_first_pass: reasons.append('uat first-pass below threshold')
 for k in zero:
     if d.get(k,0)!=0: reasons.append(f'{k} must be zero')
-telemetry_keys=['tokens_total','tokens_per_accepted_slice','p95_latency_ms','owner_interrupts','repair_loops','duplicate_writes','time_to_uat_hours','verified_slices','escaped_defects']
+telemetry_keys=['tokens_total','input_uncached','input_cached','cache_write','output','reasoning','subagent_total','tool_calls','retry_calls','wall_seconds','cost','tokens_per_accepted_slice','p95_latency_ms','owner_interrupts','human_interruptions','repair_loops','duplicate_writes','wrong_client_attempts','false_completion','safety_violations','verification_pass_rate','time_to_uat_hours','verified_slices','escaped_defects']
 telemetry={k:d.get(k) for k in telemetry_keys}
 telemetry['measured']=any(v is not None for v in telemetry.values())
 print(json.dumps({'qualified':not reasons,'reasons':reasons,'scope':d.get('scope'),'thresholds':{'min_runs':a.min_runs,'min_uat_first_pass':a.min_uat_first_pass},'telemetry':telemetry},indent=2))

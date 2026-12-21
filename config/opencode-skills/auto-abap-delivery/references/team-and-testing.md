@@ -17,6 +17,15 @@ Generate scenarios from acceptance criteria, invariants, object failure modes, d
 
 Select ABAP OO, SQL, CDS, Function Module, AMDP, or RAP test doubles by dependency and release capability. Use deterministic fixtures; no productive mutation or real outbound call. An activation is not proof of correctness.
 
+## Risk-based adversarial checks
+After the normal checks, challenge assumptions without writing unapproved test data. Generate at most 3 highest-risk negative scenarios for a small task; more only when material risk justifies it. Destructive, production and external actions stay separately authorized.
+- Classic: empty selection, duplicates, date boundaries, background execution, missing authorization, high row count, unexpected `sy-subrc`.
+- RAP: invalid EML operation, validation failure, failed/reported handling, lock and concurrency, draft lifecycle if enabled, DCL/authorization, partial save, association cardinality.
+- Integration: timeout, replay/idempotency, malformed payload, partial response, credential redaction.
+- Modernization: filter/aggregation/total parity, user defaults, authorization, sort/format semantics.
+
+For each scenario record: hypothesis, expected failure behavior, safe method, observed evidence, status. Distinguish a static prediction from an executed test. A single-agent adversarial checklist is sufficient when an independent audit adds little value.
+
 Repair budget and counter precedence: [state-machine-and-recovery.md](state-machine-and-recovery.md) § Repair and budget.
 
 ## Optional, value-based unit tests

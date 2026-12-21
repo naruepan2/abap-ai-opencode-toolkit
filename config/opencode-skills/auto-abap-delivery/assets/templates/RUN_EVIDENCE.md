@@ -7,9 +7,13 @@
 ## Reconciliation and Repair
 ## Manual Gaps
 ## Metrics (measure, never infer)
-- Tokens per phase: input / output / cached / reasoning (provider-reported); character counts go in a separate line
-- p95 latency, owner interrupts, repair loops, duplicate writes, stale evidence accepted
-- Verified slices completed, escaped defects, time-to-UAT
-- Write `not measured` when telemetry is unavailable - never estimate tokens as fact
+Provider-reported tokens per phase (see `assets/templates/TOKEN_TELEMETRY.json`):
+input_uncached / input_cached / cache_write / output / reasoning, plus subagent_total,
+tool_calls, retry_calls, wall_seconds and cost.
+Also: p95 latency, owner interrupts, repair loops, duplicate writes, stale evidence
+accepted, verified slices completed, escaped defects, time-to-UAT, VC pass rate and
+safety violations.
+Unknown is `NOT_REPORTED`, never zero. Character counts go in a separate line -
+characters are not tokens.
 ## Completion State
 ## Learning Candidates

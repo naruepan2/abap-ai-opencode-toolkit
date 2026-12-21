@@ -2,6 +2,7 @@
   "task_id": "EXAMPLE-001",
   "spec_revision": "R001",
   "spec_sha256": "replace_with_actual_sha256",
+  "verification_contract_sha256": "replace_with_actual_sha256",
   "target": {
     "sid": "to_be_discovered",
     "development_client": "to_be_discovered",
