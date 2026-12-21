@@ -17,9 +17,7 @@ Generate scenarios from acceptance criteria, invariants, object failure modes, d
 
 Select ABAP OO, SQL, CDS, Function Module, AMDP, or RAP test doubles by dependency and release capability. Use deterministic fixtures; no productive mutation or real outbound call. An activation is not proof of correctness.
 
-Repair at most three times per slice by default. If the same error signature repeats twice without a new hypothesis, stop and escalate.
-
-The counters apply in this order, first match wins: (1) the same signature twice with no new evidence, (2) three repairs in one slice, (3) two consecutive repairs that did not reduce the diagnostic count without new evidence. An exhausted budget enters the state named in [unattended-execution.md](unattended-execution.md) § Budget semantics; it never widens permission or silently retries.
+Repair budget and counter precedence: [state-machine-and-recovery.md](state-machine-and-recovery.md) § Repair and budget.
 
 ## Optional, value-based unit tests
 Unit tests are not a universal gate. `CLAS` with material logic gets them when value justifies cost (calculation, quantity/date/unit logic, regression-prone fix, boundary-heavy validation, reusable service). `PROG`/`FUNC`/`FUGR` shells do not require them; verify those boundaries with selection validation, foreground/background smoke, controlled execution, output cross-check, and ATC. Never infer "tests impossible" from the object type — check live runner/test-include capability and record `NOT_APPLICABLE` with compensating evidence when omitted.

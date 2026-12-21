@@ -24,3 +24,11 @@ For every create/edit/activate, persist an `action_contract`: `command_id`, `int
 
 ## Review states
 Add `REVIEW_PENDING`, `REVIEWING`, and `RECONFIGURING`. Review approvals are revisioned evidence snapshots and become stale when source, dependency, spec, target, profile, or evidence changes. Recovery must restore open reviews and revalidate their snapshot before applying an answer.
+
+## Repair and budget
+
+Repair counters apply in this order, first match wins: (1) the same error signature twice with no new evidence, (2) three repairs in one slice, (3) two consecutive repairs that did not reduce the diagnostic count without new evidence. A repair of the same signature twice requires a new hypothesis backed by new evidence; an identical hypothesis is never retried. The signature is defined in § RUNNING.
+
+Token/time budget: warn at 80% of the approved budget in the run digest; hard stop at 100%. Never widen a budget to finish a slice.
+
+An exhausted repair or time budget ends in a named legal state, not in continued work: `BLOCKED_OWNER_DECISION` (with a Decision Inbox item) when the next step needs an owner decision, `BLOCKED_TOOLING` when access or capability is missing, `PAUSED_SAFE` when the run can stop safely and wait, `FAILED_SAFE` only when no safe resume exists. The run reopens in `RUNNING.DIAGNOSING` when new evidence arrives (an owner answer, a changed capability, resolved drift) - never by repeating the same action.

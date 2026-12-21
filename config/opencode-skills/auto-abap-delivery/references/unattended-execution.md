@@ -20,9 +20,7 @@ Use start, blocked, and completion notifications only unless the owner opts into
 3. Do not start: unclear target, unqualified tool, production or destructive work.
 
 ## Budget semantics
-Warn at 80% of the approved token/time budget in the run digest; hard stop at 100%. Never widen a budget to finish a slice, and never repeat an identical failed action - a repair is a new evidence-backed hypothesis.
-
-An exhausted repair budget ends in a named legal state, not in continued work: `BLOCKED_OWNER_DECISION` (with a Decision Inbox item) when the next step needs an owner decision, `BLOCKED_TOOLING` when access or capability is missing, `PAUSED_SAFE` when the run can stop safely and wait, `FAILED_SAFE` only when no safe resume exists. The run reopens in `RUNNING.DIAGNOSING` when new evidence arrives (an owner answer, a changed capability, resolved drift) - never by repeating the same action.
+80/100 warn/stop, the exhausted-budget states and the reopen rule: [state-machine-and-recovery.md](state-machine-and-recovery.md) § Repair and budget. Never widen a budget to finish a slice, and never repeat an identical failed action - a repair is a new evidence-backed hypothesis.
 
 
 
