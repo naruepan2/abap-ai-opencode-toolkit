@@ -9,13 +9,17 @@
 - Team value = independent_workstreams + specialist_need + context_isolation + parallelism + independent_verification − coupling − merge_risk − shared_state_risk − token_cost. Pick the smallest topology with positive value: T0 single agent, T1 writer + read-only auditor, T2 writer + at most three read-only specialists + auditor. Multi-writer is never the default.
 
 ## Engineering loop
-`Understand -> design tests -> characterize/reproduce -> implement minimum change -> syntax/activate -> focused tests -> repair -> regression -> ATC -> audit -> evidence -> checkpoint`.
+`Understand -> design tests -> characterize/reproduce -> implement minimum change -> syntax/activate -> focused tests -> [diagnose -> repair]* -> regression -> ATC -> audit -> evidence -> checkpoint`.
+
+The bracketed cycle repeats only with new evidence: each repair starts in `DIAGNOSING` with a row in `repairs.jsonl` (see [state-machine-and-recovery.md](state-machine-and-recovery.md) § RUNNING), and the cycle ends when the check passes or a stop condition is reached.
 
 Generate scenarios from acceptance criteria, invariants, object failure modes, dependencies, historical regression, malformed/boundary inputs. Include relevant empty, duplicate, missing master, invalid status, authorization, lock, partial success, currency/unit, date/time, precision/overflow, retry/idempotency, timeout, volume, commit/rollback, and legacy behavior cases.
 
 Select ABAP OO, SQL, CDS, Function Module, AMDP, or RAP test doubles by dependency and release capability. Use deterministic fixtures; no productive mutation or real outbound call. An activation is not proof of correctness.
 
 Repair at most three times per slice by default. If the same error signature repeats twice without a new hypothesis, stop and escalate.
+
+The counters apply in this order, first match wins: (1) the same signature twice with no new evidence, (2) three repairs in one slice, (3) two consecutive repairs that did not reduce the diagnostic count without new evidence. An exhausted budget enters the state named in [unattended-execution.md](unattended-execution.md) § Budget semantics; it never widens permission or silently retries.
 
 ## Optional, value-based unit tests
 Unit tests are not a universal gate. `CLAS` with material logic gets them when value justifies cost (calculation, quantity/date/unit logic, regression-prone fix, boundary-heavy validation, reusable service). `PROG`/`FUNC`/`FUGR` shells do not require them; verify those boundaries with selection validation, foreground/background smoke, controlled execution, output cross-check, and ATC. Never infer "tests impossible" from the object type — check live runner/test-include capability and record `NOT_APPLICABLE` with compensating evidence when omitted.

@@ -3,7 +3,9 @@
 Top-level: `DRAFT -> AWAITING_APPROVAL -> QUEUED -> STARTING -> RUNNING -> VERIFYING_FINAL -> READY_FOR_UAT`.
 Exceptional: `BLOCKED`, `PAUSING -> PAUSED`, `RECOVERING`, `FAILED_SAFE`, `CANCELLED`, `SUPERSEDED`.
 
-RUNNING substates: DISCOVERING, ANALYZING_IMPACT, PLANNING_TEAM, DESIGNING_TESTS, IMPLEMENTING_SLICE, ACTIVATING, TESTING_FOCUSED, REPAIRING, TESTING_REGRESSION, RUNNING_ATC, AUDITING, DOCUMENTING, BUILDING_UAT_PACK, REPOSITORY_RECONCILIATION, BUILDING_POST_RUN_EVIDENCE, REPAIRING_EVIDENCE.
+RUNNING substates: DISCOVERING, ANALYZING_IMPACT, PLANNING_TEAM, DESIGNING_TESTS, IMPLEMENTING_SLICE, ACTIVATING, TESTING_FOCUSED, DIAGNOSING, REPAIRING, TESTING_REGRESSION, RUNNING_ATC, AUDITING, DOCUMENTING, BUILDING_UAT_PACK, REPOSITORY_RECONCILIATION, BUILDING_POST_RUN_EVIDENCE, REPAIRING_EVIDENCE.
+
+`DIAGNOSING` runs before every `REPAIRING`. It records one append-only row in `repairs.jsonl` in the run folder (`attempt`, slice id, object, error `signature`, `hypothesis`, evidence used, classification `proven|empirical|unresolved`, outcome `confirmed|falsified`). The signature is the check name plus the first stable line of its message. A repair of the same signature twice requires a new hypothesis backed by new evidence; an identical hypothesis is never retried.
 
 `REPOSITORY_RECONCILIATION`: after an uncertain/failed create or activation, persist intent, read TADIR/source/active-inactive/lock/package, classify `ABSENT`/`PARTIAL`/`GHOST`/`ACTIVE`/`INACTIVE`, then cleanup or Decision Inbox; retry only after reconciliation. `BUILDING_POST_RUN_EVIDENCE` uses a frozen source/object inventory; a failed evidence-consistency gate enters `REPAIRING_EVIDENCE` and never advances to `READY_FOR_UAT`.
 

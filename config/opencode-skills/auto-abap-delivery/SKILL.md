@@ -82,6 +82,8 @@ Read it before touching review cadence, test strategy, ATC disposals, decision b
 
 Use only `READY_FOR_UAT`, `READY_FOR_MANUAL_TEST`, `BLOCKED_OWNER_DECISION`, `BLOCKED_TOOLING`, `PAUSED_SAFE`, `FAILED_SAFE`, or `CANCELLED`. Do not use `DONE` before UAT and a separate production workflow.
 
+A run that exhausts a repair or time budget maps to one of these states, never to continued work: `BLOCKED_OWNER_DECISION`, `BLOCKED_TOOLING`, `PAUSED_SAFE`, or `FAILED_SAFE` (see [unattended-execution.md](references/unattended-execution.md) § Budget semantics). Every `REPAIRING` transition is preceded by `RUNNING.DIAGNOSING` with a row in `repairs.jsonl`.
+
 ## Mandatory completion gates
 
 Require reuse assessment for new global objects, simplicity verdict, independent test-adequacy audit, consumer-impact report when applicable, reviewed project-engineering-profile revision, qualified reviewer routing, accountability matrix, and updated autonomy qualification record.
