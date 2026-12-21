@@ -48,6 +48,12 @@ After Spec, plan, and Autonomy Envelope approval, resolve interaction policy usi
 ## Read and plan discipline
 
 Load only the reference needed for the current step — do not preload all references.
+Context tiers: always = policy, goal, target, mode, current slice, stop conditions;
+phase = only the current phase reference; on demand = the exact SAP source, evidence
+snippet or note. Retrieval caps, expanded only on recall failure: first pass 50
+metadata candidates, 20 full-text, 6 final notes; a subagent packet carries one
+objective, exact objects, spec hash, evidence links and at most 6 notes; at most 2
+diagrams. Never re-paste full source, transcripts or repeated tool output.
 Before a qualification run or a "scope is qualified" claim, read
 [qualification-fixtures.md](references/qualification-fixtures.md).
 Before execution, a plan must state read-only preconditions, the thinnest end-to-end
