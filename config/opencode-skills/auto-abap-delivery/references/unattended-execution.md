@@ -14,6 +14,15 @@ Default run budget: 8 hours, 500 tool calls, 3 repairs per slice, 2 repeats of t
 
 Use start, blocked, and completion notifications only unless the owner opts into a digest. Autonomous development ends before UAT and production.
 
+## Three-lane queue
+1. Complete independently: read-only research, local drafts, approved reversible development and tests.
+2. Prepare for the human: service publication, transport, authorization exceptions, material spec change.
+3. Do not start: unclear target, unqualified tool, production or destructive work.
+
+## Budget semantics
+Warn at 80% of the approved token/time budget in the run digest; hard stop at 100%. Never widen a budget to finish a slice, and never repeat an identical failed action - a repair is a new evidence-backed hypothesis.
+
+
 
 ## Interaction compatibility
 Unattended is the default execution mode and has `review_level: not_applicable`. It uses Decision Inbox only for genuine authority boundaries. A user request to switch to attended must apply at a reconciled safe checkpoint through `RECONFIGURING`; do not interrupt an atomic SAP operation.

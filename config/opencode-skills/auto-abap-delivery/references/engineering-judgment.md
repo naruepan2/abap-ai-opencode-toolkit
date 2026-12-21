@@ -25,5 +25,19 @@ Route checkpoints to qualified roles. Architecture/Clean Core needs senior ABAP 
 - Decide test-artifact placement before write: class test include for justified global classes; program test include when tooling is verified; inline local test class only for a small prototype with a disclosed reason. Never delete tests merely to make production source look cleaner.
 - Identify the actual field and type with evidence before any cast or length change. An unproven type change is `empirical`, never a proven root cause.
 
+## Owner challenge
+When the owner challenges a conclusion, restate the disputed claim, re-check live SAP/source and authoritative documentation, then classify it verified, uncertain or incorrect. Defend a supported conclusion with reasons, investigate uncertainty, correct an error with evidence, and update the spec/decision log. Never reverse a decision only because the owner disagrees.
+
+## Gap routing
+| gap | action |
+|---|---|
+| Discoverable | read SAP/repository/tool evidence autonomously |
+| Low-risk reversible | record the assumption and its validation, disclose at approval |
+| Material semantics | progressive grill: one question and recommendation per round |
+| Authority | owner decision before implementation |
+| Safety/identity/client/tool | pause, no write |
+
+Examples: a SALV default sort is reversible; RAP draft, currency conversion, authorization, persistence of a standard table, a package change and an unreleased API are material/authority decisions.
+
 ## Object Responsibility Plan and object-set delta
 Before write, freeze each object's role (`thin_shell`, `application_logic`, `data_access`, `framework_mandated`, `temporary_artifact`) and verification. Replace rigid object-count limits: classify any later addition/removal as a delta with reason, architecture impact, and owner approval when material. Label each object framework-mandated, standard reusable, Agent-proposed, temporary diagnostic, or prohibited workaround.
