@@ -1,13 +1,14 @@
 {
-  "generated_at": "2026-12-19T18:41:23+00:00",
+  "generated_at": "2026-12-21T10:24:30+00:00",
   "source": "live tool catalog snapshot",
-  "total": 160,
+  "total": 161,
   "namespaces": {
     "browse": 26,
     "opencode": 50,
     "rune": 18,
     "sap-abap-docs": 9,
     "sap-ui-automation": 7,
+    "generate": 1,
     "automation": 6,
     "browser": 44
   },
@@ -90,6 +91,7 @@
     "browser_wait",
     "classify",
     "edit",
+    "generate_video",
     "glob",
     "grep",
     "opencode_console_create_model",
