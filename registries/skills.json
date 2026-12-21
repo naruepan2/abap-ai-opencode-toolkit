@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T15:21:27+00:00",
+  "generated_at": "2026-12-19T18:41:23+00:00",
   "skills": [
     {
       "id": "abap-runtime-analysis",
@@ -330,66 +330,6 @@
       "body_lines": 300,
       "status": "active",
       "last_validated": "2026-11-13"
-    },
-    {
-      "id": "sap-ui-automation",
-      "harness": "opencode",
-      "path": "~\\.config\\opencode\\skills\\sap-ui-automation\\SKILL.md",
-      "owner": "vendor",
-      "hash": "993c6f3dd15b8927a06fa8c840aeff59e23c22abf97219a3b18037c302ea041f",
-      "desc_chars": 231,
-      "description": "Uses SAP MCP tools to look up, check, create or change documents on live SAP screens, including VA03 order lookups, ALV lists, Fiori and Web Dynpro apps. Use for interactive SAP work or running an existing workflow with new inputs.",
-      "name_in_fm": true,
-      "has_desc": true,
-      "name_matches_dir": true,
-      "body_lines": 35,
-      "status": "new",
-      "last_validated": null
-    },
-    {
-      "id": "sap-ui-automation-cli",
-      "harness": "opencode",
-      "path": "~\\.config\\opencode\\skills\\sap-ui-automation-cli\\SKILL.md",
-      "owner": "vendor",
-      "hash": "846817b8b42cade9d0ac63fcbbfdf410c788e197d74e4bd8d90b7bc627adfef2",
-      "desc_chars": 196,
-      "description": "Drives SAP screens from a shell using the sap-ui-automation CLI. Use when the user requests terminal commands or needs to perform a live SAP task through the CLI because MCP tools are unavailable.",
-      "name_in_fm": true,
-      "has_desc": true,
-      "name_matches_dir": true,
-      "body_lines": 177,
-      "status": "new",
-      "last_validated": null
-    },
-    {
-      "id": "sap-ui-automation-setup",
-      "harness": "opencode",
-      "path": "~\\.config\\opencode\\skills\\sap-ui-automation-setup\\SKILL.md",
-      "owner": "vendor",
-      "hash": "590ba130be01baddf4a7dcc1b6175e0f3205a749cfec8243bc0bdd0b68b46fb7",
-      "desc_chars": 198,
-      "description": "Installs, connects and diagnoses SAP UI Automation for an agent. Use for first-time MCP setup, missing SAP tools after installation, or a running server that cannot discover an expected SAP session.",
-      "name_in_fm": true,
-      "has_desc": true,
-      "name_matches_dir": true,
-      "body_lines": 14,
-      "status": "new",
-      "last_validated": null
-    },
-    {
-      "id": "sap-ui-workflow-authoring",
-      "harness": "opencode",
-      "path": "~\\.config\\opencode\\skills\\sap-ui-workflow-authoring\\SKILL.md",
-      "owner": "vendor",
-      "hash": "ddea60b4408cdacc471898a5017f9ff4e32edaf4124200e49a0c5f77d01f2af1",
-      "desc_chars": 229,
-      "description": "Writes and repairs reusable TypeScript workflows for the SAP UI MCP library. Use when asked to turn a completed SAP task into an editable workflow, change its inputs or assertions, or fix an SDK diagnostic from sap_workflow_save.",
-      "name_in_fm": true,
-      "has_desc": true,
-      "name_matches_dir": true,
-      "body_lines": 46,
-      "status": "new",
-      "last_validated": null
     },
     {
       "id": "senior-abap-development",
@@ -2473,21 +2413,6 @@
       "has_desc": true,
       "name_matches_dir": true,
       "body_lines": 46,
-      "status": "new",
-      "last_validated": null
-    },
-    {
-      "id": "sap-webgui-fallback",
-      "harness": "copilot",
-      "path": "~\\.copilot\\skills\\sap-webgui-fallback\\SKILL.md",
-      "owner": "vendor",
-      "hash": "25b91d44333051612f3ba87eaa1a176d6c8a9bdbffc3d4e1c0ebaa02cad5d6f3",
-      "desc_chars": 328,
-      "description": "Read SAP GUI for HTML (WebGUI) transactions read-only with the sap-ai-webgui MCP server when no ADT or companion tool covers the task: background jobs, short dumps, failed authorization checks, user display, lock entries, server directories, customizing display, through curated recipes or generic sc",
-      "name_in_fm": true,
-      "has_desc": true,
-      "name_matches_dir": true,
-      "body_lines": 52,
       "status": "new",
       "last_validated": null
     },

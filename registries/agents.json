@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T15:21:27+00:00",
+  "generated_at": "2026-12-19T18:41:23+00:00",
   "agents": [
     {
       "id": "abap-auto-delivery-by-pongg",
@@ -24,8 +24,8 @@
       "editable": true,
       "mode": "primary",
       "skills": [],
-      "description": "Senior SAP ABAP developer for one bounded object or change. Designs and implements classic ABAP reports, SALV/ALV, classes, function modules, enhancements, CDS and RAP work with evidence over guessing and a confirmed SAP target. For a multi-slice delivery run with durable state and UAT handoff use a",
-      "hash": "ca144d6fcf70e5248303b044e5bf8c0b0eb4c554b7bbb6ea6aa9f7eb7b9d258b",
+      "description": "Senior SAP ABAP developer for one bounded object or change (classic ABAP, SALV/ALV, classes, FMs, enhancements, CDS, RAP). Multi-slice runs use auto-abap-delivery.",
+      "hash": "5b1b0b235e61191b3414a9c6a682cf2182da5ede552c5a58dea79311a0bb7e62",
       "status": "new",
       "last_validated": null
     },
@@ -151,7 +151,7 @@
       "mode": "",
       "skills": [],
       "description": "Senior SAP ABAP developer for designing, building, and reviewing classic and modern ABAP solutions. Use for SE38 reports, SALV/ALV, forms, classes, function modules, enhancements, CDS, Clean Core, ABAP Cloud, RAP business objects, transport work, and ABAP Unit. Routes each task to the right SAP MCP ",
-      "hash": "ca8025eb3c8ed6dcc6aafd7fb095fe12d9694e614803fa06ba5135cef7b902e2",
+      "hash": "de194b80aeac8dc9a8f39befb877d4be2b72ac92da5fc97def1181c68f6e7adc",
       "status": "active",
       "last_validated": "2026-11-13"
     },
