@@ -5,20 +5,13 @@ implement the AI teammate. The data they work on — memory, specs mirror, repor
 lives in `workspace/`, which is git-ignored and is the instance, not the toolkit.
 `ABAP_WORKSPACE` moves the instance anywhere; `scripts/_paths.py` resolves it.
 
-## Before creating or changing a program — the change contract
+## Before creating or changing a program
 
-Ask these four questions and **wait for the answers** before the first edit. They are
-cheap now and expensive later.
-
-| Question | Why it changes the direction |
-|---|---|
-| **Read the program `spec.md` and the FS it points at.** | The spec is the requirement; no spec → write one from `templates/spec.md`; no FS → say so and propose a one-page FS for approval. Never invent the requirement. |
-| **Bug fix, feature extension, or change request?** | Bug fix → reproduce with evidence, smallest patch, no refactor. Extension → design the delta, keep existing behaviour and objects compatible. CR → impact analysis over every consumer, then the transport order. |
-| **Is it live on production? Is the dev object in sync?** | Live → the dev source must be compared with the production version first; plan regression and the transport path; never test on production. Diverged → stop and report. |
-| **Target: system, client, transport?** | A write without a target is not a change, it is an accident. |
-
-Record the four answers in the project resume card (`FS`, `Change type`, `Production`,
-`Target`). If any answer is unknown, that is the first task — not the code.
+Follow the four change-contract questions (spec + FS first, bug fix / extension /
+CR, production sync, target) from the workspace `AGENTS.md`, and record the answers
+in the project resume card (`FS`, `Change type`, `Production`, `Target`). For a CR do
+the consumer impact analysis and transport order before coding; a diverged dev
+object stops the work.
 
 ## Program files (spec + changelog)
 
@@ -42,27 +35,17 @@ Record the four answers in the project resume card (`FS`, `Change type`, `Produc
 - `scripts/closeout.py` checks both (spec tables, changelog vs `implemented_version`);
   `scripts/specs_sync.py --write` mirrors spec + changelog into `workspace/specs/` -
   never the FS.
-- Before the first ADT call, run `python scripts/tools_now.py`; it prints the live
-  servers and the posture each launcher armed (writes, transport, data, sql, package
-  ceiling). Any number of readers may share an object, but **one object has one writer
-  per session**: a second engine writes it only after the first is done and the object
-  is re-read. Concurrent writes collide on the ADT lock (423); sequential ones lose an
-  update silently. Name the engine and tool behind every fact; two engines that
-  disagree are reading different versions. Details: `docs/mcp-orchestration.md`.
-- SAP secrets: env -> Windows Credential Manager (`store-sap-secret.ps1`) -> dialog;
-  never in `opencode.json`. A 401 means re-store, not retry.
+- Before the first ADT call run `python scripts/tools_now.py` (routing and posture:
+  workspace `AGENTS.md` §MCP routing). **One object has one writer per session**;
+  name the engine behind every fact. Details: `docs/mcp-orchestration.md`.
 
 ## Working rules
 
-- **Session start is one call.** Run `python scripts\session_context.py`; pick light/task/deep per global AGENTS.md section Memory. Full tier table and write rules: workspace/memory/README.md.
 - A convention that only one project follows (naming, object prefixes, transport and
   client rules) goes in `Projects\<PROJECT>\AGENTS.md` §Conventions — not in the
   knowledge base, which is loaded without knowing which project is active. One
   program's decision goes in its `spec.md` (DEV/Q) or `reports/DECISIONS.md`.
-- The digest runs the registry and memory checks. If it reports an **issue**, show
-  the short summary and propose a fix. Warnings (a new asset, a stale date, an idle
-  on-demand server, a domain at its cap) need a human decision, not a turn.
-- **Inbox + close-out:** log a correction the moment it happens; consolidate each open row to one outcome at close-out (global AGENTS.md section Memory / workspace/memory/README.md). Finish with `python scripts\closeout.py`.
+- **Inbox + close-out:** finish with `python scripts\closeout.py`.
 - **Long runs get a plan.** For a task with more than a few steps, copy
   `templates/plan.md` to the program folder as `plan-<task>.md` and get the plan
   approved once. It carries the goal, the acceptance test (= stop condition), the four
@@ -76,16 +59,9 @@ Record the four answers in the project resume card (`FS`, `Change type`, `Produc
   report once, and wait; never loop a gate.
 - **Stop when** the acceptance test passes, two consecutive attempts fail, or the next
   step leaves the approved scope.
-- Do not create a new log: the knowledge base grows by **editing** entries, not by
-  appending rows. A rule that repeats belongs in a check, not in prose.
-- Vendor agents/skills are read-only: full rule verbatim in global AGENTS.md.
 - Keep Copilot and OpenCode separate: this repository is the OpenCode side.
-- Never commit or push credentials or customer data. See `SECURITY.md`.
+- Never commit credentials or customer data (see `SECURITY.md`).
 - Never commit a path that exists only on this machine (`C:\...`, `D:\...`). Shipped
   files use repo-relative paths or `~`, because the repository is also the installer for
   the next machine; `closeout.py` reports a leak as an issue.
-- Prefer evidence over guesses: if something is unknown, say so and propose a
-  read-only check.
-- Before a significant write or a transport, run
-  `python scripts/registry_check.py --check` for the full report; `--refresh` only
-  after installing a new skill, agent, or MCP server.
+- Before a transport, run `python scripts/registry_check.py --check` for the full report.
