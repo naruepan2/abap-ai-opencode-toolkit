@@ -71,7 +71,7 @@ policy approval.
 
 | Skill | Role |
 |---|---|
-| `auto-abap-delivery` | run control plane: methodology, slices, recovery, evidence, UAT handoff |
+| `auto-abap-delivery` | run control plane: playbooks, approval envelope, verification contract, slices, recovery, telemetry, UAT handoff |
 | `senior-abap-development` | single-object design and implementation, classic or modern ABAP |
 | `opencode-backup` | manual, hash-verified snapshots of the instance and curated config |
 | `sap-project-register` | project scaffold: folder, `project.yaml`, README/AGENTS (from `templates/project-AGENTS.md`), `_archive`/`_sandbox`, and an empty `templates/prog/` |
@@ -235,18 +235,18 @@ object. Registries are read-only checks; skills are playbooks.
 
 ## Measured on the author's machine
 
-Snapshot: 2026-11-23. Re-measure with `python scripts\registry_check.py --check --brief`;
-these numbers move with every install. Current release: **v0.8.8** — see
+Snapshot: 2026-12-21. Re-measure with `python scripts\registry_check.py --check --brief`;
+these numbers move with every install. Current release: **v0.9.0** — see
 [Releases](https://github.com/naruepan2/abap-ai-opencode-toolkit/releases).
 
 | Area | Count | Notes |
 |---|---|---|
-| Skills | 136 | opencode 39, agents 44, claude 25, copilot 28 |
+| Skills | 234 | opencode 24, agents 100, claude 73, copilot 37 |
 | Agents | 27 | 7 editable, 20 vendor |
-| MCP servers | 18 | 8 enabled, 10 disabled/on-demand |
-| Tools | 126 | 7 namespaces; SAP ADT/ARC-1 parked (on-demand) |
+| MCP servers | 20 | 10 enabled, 10 disabled/on-demand |
+| Tools | 161 | 8 namespaces; SAP ADT/ARC-1 parked (on-demand) |
 
-Prompt cost: **42.7k chars per session** (skills 22.7k + tools 20.0k). The skill catalog
+Prompt cost: **63.8k chars per session** (skills 38.4k + tools 25.3k). The skill catalog
 is over budget (skills 20k, tools 28k); a human decision about what to park, not a broken
 install. SAP servers stay on-demand. See `docs/design.md` §"Prompt budget".
 
