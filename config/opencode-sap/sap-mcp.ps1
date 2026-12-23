@@ -211,11 +211,11 @@ if ($DryRun) {
     exit 0
 }
 
-$cli = Resolve-SapCli 'arc1.cmd'
+$cli = (Get-Command npx.cmd -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1).Source
 if (-not $cli) {
-    [Console]::Error.WriteLine('arc1.cmd not on PATH or in %APPDATA%\npm; run npm install -g arc-1. Nothing started.')
+    [Console]::Error.WriteLine('npx.cmd not found on PATH; install Node.js. Nothing started.')
     exit 1
 }
-& $cli
+& $cli -y arc-1@latest
 exit $LASTEXITCODE
 
