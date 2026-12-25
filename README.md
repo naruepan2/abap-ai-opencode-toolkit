@@ -330,7 +330,7 @@ object. Registries are read-only checks; skills are playbooks.
 ## Measured on the author's machine
 
 Snapshot: 2026-12-25. Re-measure with `python scripts\registry_check.py --check --brief`;
-these numbers move with every install. Current release: **v0.10.0** — see
+these numbers move with every install. Current release: **v0.10.1** — see
 [Releases](https://github.com/naruepan2/abap-ai-opencode-toolkit/releases).
 
 | Area | Count | Notes |
