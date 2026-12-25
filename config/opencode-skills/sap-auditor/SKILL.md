@@ -49,6 +49,22 @@ Pick one; say which one you ran.
 | **change** | a diff, a new object, a patch | does it do what the spec says, and nothing else? |
 | **artifact** | transport, release note, handover | is it complete, ordered, and safe to ship? |
 
+## Depth by impact (R0–R4)
+
+Review depth follows impact, not code length; state the level beside the scope. The
+levels match `auto-abap-delivery` §Risk-based review depth.
+
+| Level | Impact | Minimum audit evidence |
+|---|---|---|
+| R0 | docs, formatting, comments; no runtime behavior change | claim or line checked against tier 1–2 |
+| R1 | reversible change in one object; no persistence or shared contract | focused regression: lint/syntax plus affected output |
+| R2 | business logic, reports, queries, classic objects | functional and negative tests, ATC and regression evidence |
+| R3 | persistence, authorization, RAP/service or released-API contract, transport-coupled or cross-object change | deep review: data integrity, concurrency, authorization and failure paths |
+| R4 | finance/revenue/payment, production data, security boundary, external side effect, mass change | human owner decision plus separate authority; an audit never supplies that approval |
+
+The level sets how much evidence a ✅ requires, not the verdict scale; applicable
+verification remains mandatory.
+
 ## Workflow
 
 1. **Inventory.** List every checkable claim as one line, numbered. Skip opinions and

@@ -85,6 +85,29 @@
 - `memory_check.py --brief`: 0 issues, 8 warnings (the 8th is the
   `salesforce interface.md` card-size warning; that file was not touched by this change).
 
+## Transfer to other by-pongg skills (2026-12-25)
+
+The bundle was re-read for the remaining by-pongg skills. Only concepts that were
+missing and fit an existing owner moved:
+
+- `senior-abap-development`: `references/bug-triage.md` (read-only log-first triage,
+  `VERIFIED`/`INFERRED`/`UNKNOWN` claim classes, intake is not write approval)
+  referenced from §1; measurable-target progress rule in §4; `sap-auditor` pointer
+  for R0–R4 in §5; dump/performance routing in `references/skill-routing.md`.
+- `sap-auditor`: §Depth by impact (R0–R4) — same levels as
+  `auto-abap-delivery` §Risk-based review depth, scoped to audit evidence.
+- `sap-mcp-upgrade`: `Add a new MCP entry` checks for an existing capability first.
+- Not transferred: model routing, H0–H3 control plane, checkpoint/compaction and
+  memory lifecycle (owned by `auto-abap-delivery` / memory README), the full
+  verification-contract status set, and token telemetry fields.
+- Incidental drift fix: `sap-data-verify` Appendix L said ARC-1 does not launch via
+  `npx -y arc-1@latest` and counted five SAP entries; updated to the current launcher
+  and config state (checked 2026-12-25).
+
+Verified: 29 unit tests OK; `registry_check.py --check --brief` 0 issues (same 6
+pre-existing warnings); repo and installed `~/.config/opencode/skills` copies
+hash-equal after `--refresh`.
+
 ## Rollback
 
 All changes are in the toolkit git history. Revert the adoption commit, restore the live

@@ -12,11 +12,14 @@ in new code.
 ## 1. Establish the request and the target
 
 Identify new program, change to an existing object, explanation/review, or runtime
-issue. For development establish expected behavior, inputs, outputs, authorization,
-error handling, data volume, execution context (dialog/background/API), and acceptance
-checks. Ask only for requirements that change the design; separate user requirements
-from assumptions and unresolved decisions. Keep a short assumption register:
-assumption → why needed → impact if false → validation.
+issue. For a runtime error or dump, start read-only from log evidence and claim
+classes — read [references/bug-triage.md](references/bug-triage.md); intake alone
+never authorizes a write. For development establish expected behavior, inputs,
+outputs, authorization, error handling, data volume, execution context
+(dialog/background/API), and acceptance checks. Ask only for requirements that
+change the design; separate user requirements from assumptions and unresolved
+decisions. Keep a short assumption register: assumption → why needed → impact if
+false → validation.
 
 For any SAP-connected operation, including reads, use the exact system and client the
 user explicitly confirmed in this session. Reuse that confirmation for later work on
@@ -77,6 +80,12 @@ when the environment supports it; work one behavior slice at a time. If the tool
 cannot provide a meaningful red test, use the strongest available syntax, unit,
 integration or controlled manual check and disclose the gap.
 
+For a measurable target (performance, data volume, number of round trips), freeze the
+baseline measurement, target, same-environment method and invariants, maximum
+attempts, and keep/revert rule before editing. Measure each attempt, keep only a
+measured improvement, and revert regressions; never infer improvement from the code
+alone. Stop when the target is reached or no justified hypothesis remains.
+
 When ABAP Unit is selected, read [references/abap-unit.md](references/abap-unit.md) for
 the naming, risk-level, setup and double rules.
 
@@ -106,7 +115,8 @@ write blindly.
 
 Severity of findings follows impact; read
 [references/severity.md](references/severity.md) when reporting findings. Keep the
-linter's own rule ID and severity separate from this manual severity.
+linter's own rule ID and severity separate from this manual severity. For independent
+review, `sap-auditor` sets audit depth by impact (R0–R4).
 
 ## 6. Report
 

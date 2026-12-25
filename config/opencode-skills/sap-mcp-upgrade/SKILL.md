@@ -297,10 +297,12 @@ and is reported, not hidden.
 
 ## Add a new MCP entry
 
-Take command, package, pin, transport and tool count from vendor docs. Add the
-entry with `enabled:false`; do not enable it until a task asks. Add a row to the
-registry table above, then follow steps 1, 3, 4 and 5. Registries describe one
-machine — refresh the baseline in the same change.
+Before adding, check whether an existing MCP entry (enabled or disabled) already
+covers the capability; prefer it and record why a duplicate is still needed — every
+tool it adds costs prompt budget. Take command, package, pin, transport and tool
+count from vendor docs. Add the entry with `enabled:false`; do not enable it until a
+task asks. Add a row to the registry table above, then follow steps 1, 3, 4 and 5.
+Registries describe one machine — refresh the baseline in the same change.
 
 ## Never
 

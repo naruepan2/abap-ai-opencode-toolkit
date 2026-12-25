@@ -214,17 +214,19 @@ offline. Verify: `opencode mcp list`; admin `arc1 config show` / `arc1 tools SAP
 
 ## Appendix L — this machine (local instance)
 
-Appendix O is the generic upstream shape. On this machine ARC-1 is launched by
-`~/.config/opencode/sap/sap-mcp.ps1`, not `npx -y arc-1@latest`, and tools are namespaced
-per profile:
+Appendix O is the generic upstream shape. On this machine the SAP entries still launch
+through `~/.config/opencode/sap/sap-mcp.ps1`, which runs `npx -y arc-1@latest` for the
+`arc1` engine (Node.js/`npx.cmd` must be on `PATH`), and tools are namespaced per
+profile:
 
 - LUF DS4 read instance: `arc1-luf-100` → Code Mode `tools["arc1-luf-100"].SAPRead(...)`
 - SUS read instance: `arc1-sus-100` → `tools["arc1-sus-100"].SAPRead(...)`
 - `SAPRead` / `SAPQuery` / `SAPContext` / `SAPDiagnose` names are unchanged inside the namespace.
 - Pick the instance whose system/client matches the object; confirm with
   `python scripts\tools_now.py`. This skill reads only; no writer selection is needed.
-- Both data flags are currently `"false"` in `opencode.json` for all five SAP entries
-  (set 2026-11-18). ARC-1 posture prints `data=false sql=false`. Re-probe; do not assume.
+- All SAP entries are `"enabled": false` in `opencode.json`; the data flags are
+  `"false"` where set (checked 2026-12-25). ARC-1 posture prints `data=false sql=false`.
+  Re-probe; do not assume.
 - Credentials come from Windows Credential Manager via `store-sap-secret.ps1`. Never put a
   password in `opencode.json` and never type one into chat.
 - Two write-armed ai-dev instances (`ai-dev-luf-100`, `ai-dev-sus-100`) also mount

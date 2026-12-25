@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T15:54:42+00:00",
+  "generated_at": "2026-12-25T16:42:13+00:00",
   "agents": [
     {
       "id": "abap-auto-delivery-by-pongg",
@@ -351,7 +351,7 @@
         "sap-se38-report-tester"
       ],
       "description": "Senior tester for SE38 ABAP reports (PROG) that replays selection-screens without SAP GUI. Use when asked to test an SE38 report, reproduce a report bug, hunt real or seeded bugs by code review, map a selection-screen screenshot to code, fetch DB data for given selection values, or walk report logic",
-      "hash": "b90178a2c135c18b09a10e1ed869d9a0ec4a685545c840fca216ddcf0f9cbb3c",
+      "hash": "4036d5a2eb9b4b2507cb02ebdedf00ca73a0431248d5715d53fc3a532e10a2d9",
       "status": "active",
       "last_validated": "2026-11-13"
     },
@@ -381,7 +381,7 @@
         "sap-st22-dump-analysis"
       ],
       "description": "Read-only SAP ST22 dump analyst using ARC-1 SAPDiagnose(action=dumps), with optional separately confirmed ARC-1 source reads for deeper ABAP root-cause analysis. Use for listing dumps, inspecting a dump ID, explaining short dumps/call stacks, or tracing timeout evidence into implicated source. Never",
-      "hash": "117c82bbbef46dc4f25d9205931dbb726ca4a004b1845cf7b79904505c851383",
+      "hash": "63df66c17b191b0858d047dd941e41d3399075cd376bfd63f4e0697824c253cf",
       "status": "active",
       "last_validated": "2026-11-13"
     }
