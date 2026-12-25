@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T10:24:30+00:00",
+  "generated_at": "2026-12-25T15:54:42+00:00",
   "agents": [
     {
       "id": "abap-auto-delivery-by-pongg",
@@ -10,8 +10,8 @@
       "editable": true,
       "mode": "primary",
       "skills": [],
-      "description": "Trust-calibrated SAP ABAP Delivery Lead for multi-slice Classic/RAP runs from spec to READY_FOR_UAT. Explicit invocation only; unqualified scope defaults to Attended Standard and qualified scope may run Unattended. For one object or one change use abap-developer-by-pongg; for toolkit and general wor",
-      "hash": "7e9b25cee481dad89607612c2f88bb91a2df393d8b44d527680a0654fd9006f8",
+      "description": "Trust-calibrated SAP ABAP Delivery Lead for multi-slice Classic/RAP runs from spec to READY_FOR_UAT. Explicit invocation only; unqualified scope defaults to Attended Guided and qualified scope may run Unattended. For one object or one change use abap-developer-by-pongg; for toolkit and general work ",
+      "hash": "64c17c9629259aa4e2525bd77907f99bfd4fe90eebe138a2bf037cda4e2afbf1",
       "status": "new",
       "last_validated": null
     },
@@ -151,7 +151,7 @@
       "mode": "",
       "skills": [],
       "description": "Senior SAP ABAP developer for designing, building, and reviewing classic and modern ABAP solutions. Use for SE38 reports, SALV/ALV, forms, classes, function modules, enhancements, CDS, Clean Core, ABAP Cloud, RAP business objects, transport work, and ABAP Unit. Routes each task to the right SAP MCP ",
-      "hash": "de194b80aeac8dc9a8f39befb877d4be2b72ac92da5fc97def1181c68f6e7adc",
+      "hash": "566ffc1debf3c451a36e110f9fd43d2c180953697e01eb9d7a4f14e0d5be08f8",
       "status": "active",
       "last_validated": "2026-11-13"
     },

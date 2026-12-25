@@ -11,7 +11,7 @@ Checks
   3. every inbox row carries evidence and a known status
   4. a row stays under its length budget (a long row is a recurring token cost)
   5. every knowledge entry has Rule / Why / Seen / Confidence / Evidence, a valid
-     confidence value, and fits its domain cap
+     confidence value, a valid optional lifecycle status, and fits its domain cap
   6. no credential-like strings in any memory file
   7. skill candidates marked draft/testing/active have a real skill folder
   8. project cards are reachable from INDEX.md and stay under their size budget
@@ -75,6 +75,7 @@ ENTRY_BUDGET = 1200
 ENTRY_FIELDS = ("rule", "why", "seen", "confidence", "evidence")
 ENTRY_OPTIONAL = ("break it, and",)
 CONFIDENCE = {"low", "medium", "high"}
+LIFECYCLE = {"valid", "revalidation_required", "superseded", "rejected"}
 INBOX_CAP = 40
 
 # A memory row is read at every session start, so a long row is a recurring cost.
@@ -267,6 +268,18 @@ def check_knowledge(findings, warnings):
                                  f"entry '{title[:40]}' has confidence "
                                  f"'{match.group(1)}', expected one of "
                                  f"{sorted(CONFIDENCE)}"))
+            status_m = re.search(r"\*\*status:\*\*\s*([a-z_ -]+)", low)
+            if status_m:
+                status = re.sub(r"[^a-z]+", "_", status_m.group(1)).strip("_")
+                if status not in LIFECYCLE:
+                    findings.append((ISSUE, path.name,
+                                     f"entry '{title[:40]}' has status "
+                                     f"'{status_m.group(1).strip()}', expected one of "
+                                     f"{sorted(LIFECYCLE)}"))
+                elif status == "revalidation_required":
+                    warnings.append((WARN, path.name,
+                                     f"entry '{title[:40]}' is revalidation_required "
+                                     "— re-verify before citing it as evidence"))
             if not any(f"**{f}:**" in low for f in ENTRY_OPTIONAL):
                 warnings.append((WARN, path.name,
                                  f"entry '{title[:40]}' has no 'Break it, and' line — "

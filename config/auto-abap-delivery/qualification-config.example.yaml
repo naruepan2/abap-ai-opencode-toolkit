@@ -26,7 +26,7 @@ review_cycle_days: 90
 default_policy:
   unqualified_scope:
     execution_mode: "attended"
-    review_level: "standard"
+    review_level: "guided"
     notification_policy: "review_blocked_or_complete"
     reason: "Keep the ABAP developer and AI agent in the loop until the scope has sufficient evidence."
 
@@ -207,7 +207,7 @@ demotion_policy:
   resulting_state:
     qualification_state: "unqualified"
     execution_mode: "attended"
-    review_level: "standard"
+    review_level: "guided"
 
   critical_resulting_state:
     qualification_state: "critical"

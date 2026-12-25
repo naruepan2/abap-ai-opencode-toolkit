@@ -1,5 +1,7 @@
 # Dynamic team and self-testing
 
+Harness depth: H0 read-only analysis (no run) · H1 fast path for a 1-3 step local change (no run ledger) · H2 full run with T0/T1 · H3 full run with T2 specialists.
+
 ## Team selection
 - Risk 0-24: one coordinator using separate Developer, Tester, and Reviewer passes.
 - Risk 25-54: Delivery Lead/Developer, Test Engineer, Independent Auditor.
@@ -7,6 +9,19 @@
 - One production object has exactly one writer. Auditor is read-only. Tester cannot weaken expected results.
 - Go deep before fan-out: one coordinator verifies the result end-to-end first; only then split independent read-only checks. Encode a state rule (for example one writer per object) as a check or test, not only as prose.
 - Team value = independent_workstreams + specialist_need + context_isolation + parallelism + independent_verification − coupling − merge_risk − shared_state_risk − token_cost. Pick the smallest topology with positive value: T0 single agent, T1 writer + read-only auditor, T2 writer + at most three read-only specialists + auditor. Multi-writer is never the default.
+- Record the chosen topology, risk band/score, R-level and the reason before requesting approval.
+
+## Risk-based review depth
+
+The risk score (0-100) sizes the team; the impact level sets review depth and who may authorize; both follow impact, not code length. Record the level with the topology.
+
+| Level | Impact | Review depth and authority |
+|---|---|---|
+| R0 | Docs, formatting, comments; no runtime behavior change | Self-review with evidence; no extra gate |
+| R1 | Reversible local change within one object; no persistence or shared contract | Developer checks plus independent read-only review when a second reader adds value |
+| R2 | Business logic, reports, queries, classic objects; reversible in DEV | Independent reviewer; focused tests, ATC and regression evidence |
+| R3 | Persistence, authorization, RAP/service or released API contract, transport-coupled or cross-object change | Independent reviewer plus owner-visible evidence at the approved review level; explicit approval for the affected object set |
+| R4 | Finance/revenue/payment, production data, security boundary, external side effect, mass change | Human owner approval before write and separate authority; never delegated to a subagent or unlocked by unattended qualification |
 
 ## Engineering loop
 `Understand -> design tests -> characterize/reproduce -> implement minimum change -> syntax/activate -> focused tests -> [diagnose -> repair]* -> regression -> ATC -> audit -> evidence -> checkpoint`.

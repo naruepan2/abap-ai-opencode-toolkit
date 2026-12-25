@@ -66,6 +66,12 @@ gate. The test is the right-hand column: would another project be wrong to copy 
 
 `Evidence` may name a project, a program, or a custom object; the `Rule` may not.
 
+Optional lifecycle fields — add only when the evidence can age out (omit while valid):
+
+- **Status:** `revalidation_required` | `superseded` | `rejected`
+- **Revalidation triggers:** release/component change, tool/MCP profile change, conflicting evidence
+- **Superseded by:** entry title or link (required when `Status: superseded`)
+
 ## How an entry changes
 
 | Situation | Action |
@@ -75,6 +81,9 @@ gate. The test is the right-hand column: would another project be wrong to copy 
 | The rule is a one-off incident | do not add it — drop it at close-out |
 | The rule is a multi-step procedure | promote to a skill, leave a one-line entry |
 | A script can catch it | promote to a check, leave a one-line entry |
+| The release, component or tool profile changed | set `Status: revalidation_required`; do not cite as verified until re-checked |
+| A newer rule replaces it | set `Status: superseded` + `Superseded by:`; keep the history |
+| Evidence contradicts it | set `Status: rejected` with the evidence, or archive |
 
 Never add a second entry for a rule that is already here. If two entries turn out to
 be one rule, merge them: keep the wider `Rule`, the sharper `Break it, and`, and the

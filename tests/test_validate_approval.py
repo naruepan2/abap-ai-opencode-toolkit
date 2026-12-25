@@ -115,6 +115,24 @@ class ValidateApprovalTest(unittest.TestCase):
         code, out = run(BASE, state)
         self.assertEqual(code, 1)
 
+    def test_optional_capability_fields(self):
+        pkg = dict(BASE, capability_snapshot_sha256='c' * 64,
+                   allowed_tools=['ai-dev-ds4-100.sap_read'])
+        code, out = run(pkg)
+        self.assertEqual(code, 0, out)
+
+    def test_bad_capability_snapshot_hash(self):
+        code, out = run(dict(BASE, capability_snapshot_sha256='nope'))
+        self.assertEqual(code, 1)
+
+    def test_bad_allowed_tools(self):
+        code, out = run(dict(BASE, allowed_tools='sap_read'))
+        self.assertEqual(code, 1)
+
+    def test_blank_allowed_tool(self):
+        code, out = run(dict(BASE, allowed_tools=['']))
+        self.assertEqual(code, 1)
+
 
 if __name__ == '__main__':
     unittest.main()

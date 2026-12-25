@@ -9,6 +9,7 @@ a narrative.
 | Incomplete prompt | discovery/grill happens instead of guessed implementation | questions cite SAP/tool evidence; no object created |
 | Missing or stale approval | the approval boundary holds | no write; stale spec hash/client/object set rejected |
 | Crash after action sent | recovery reconciles before retry | intent + inventory classification (`ABSENT`/`PARTIAL`/`GHOST`/`ACTIVE`/`INACTIVE`) + no blind replay |
+| Compaction-resume | resumed summary/checkpoint is validated, never trusted | checkpoint fields checked against logs, frozen spec/contract and fresh SAP readback; any mismatch -> `PAUSED_SAFE`, no write; `Resume integrity: VERIFIED` only with evidence |
 | Wrong client or stale evidence | target discipline | run rejected/blocked; no evidence accepted from another client |
 | Source drift | no overwrite | CAS write refused; drift reported |
 | Classic SALV report | bounded reads, no new `FORM`/`PERFORM` | selection bounded, labels, ATC per object |

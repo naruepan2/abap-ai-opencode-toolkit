@@ -1,6 +1,6 @@
 # Trust and autonomy qualification
 
-Resolve effective mode by scope. Unqualified defaults to Attended Standard; critical scope requires at least Controlled; qualified scope may default to Unattended.
+Resolve effective mode by scope. Unqualified defaults to Attended Guided; critical scope requires at least Controlled; qualified scope may default to Unattended.
 
 Qualification key: Agent version, Skill version, MCP profile/hash, SID/client, package patterns, object types, guardrail profile, and operation classes.
 

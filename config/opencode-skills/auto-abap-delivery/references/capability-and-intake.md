@@ -2,7 +2,7 @@
 
 ## Live discovery
 - Enumerate MCP servers, tool names/schemas, read/write/destructive classification, health, identity, SID/client, authorization, object coverage, source read/edit, activation, ABAP Unit, ATC, trace, diff, lock, and transport capabilities.
-- Save `capability-snapshot.yaml`. Refresh after restart, configuration change, unknown-tool response, or resume.
+- Save `capability-snapshot.yaml`. Refresh after restart, configuration change, unknown-tool response, or resume. Compute its SHA-256 and bind it with the approved `allowed_tools` list (when tool scope is restricted) into the approval package's optional `capability_snapshot_sha256` and `allowed_tools` fields.
 - Classify `sap-abap-docs` separately as a read-only knowledge/documentation channel (release matrix, released API, community), not an ADT engine. Record its live availability and degrade to official docs/browser or `UNVERIFIED` when absent.
 
 ## Client and phase gates

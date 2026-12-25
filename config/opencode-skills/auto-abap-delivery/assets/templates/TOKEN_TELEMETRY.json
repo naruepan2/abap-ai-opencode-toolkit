@@ -14,5 +14,7 @@
   "cost": null,
   "verification_pass_rate": null,
   "safety_violations": null,
-  "human_interruptions": null
+  "human_interruptions": null,
+  "completion": null,
+  "verification_coverage": null
 }

@@ -8,11 +8,11 @@ interaction_policy:
   review_level: not_applicable | standard | guided | controlled | strict | custom
 ```
 
-Initial default for unqualified scope is Attended Standard. Qualified scope may default to Unattended; critical scope requires at least Controlled. Attended changes only pause points and never weakens guardrails, testing, evidence, recovery, or UAT boundary.
+Initial default for unqualified scope is Attended Guided. Qualified scope may default to Unattended; critical scope requires at least Controlled. Attended changes only pause points and never weakens guardrails, testing, evidence, recovery, or UAT boundary.
 
 ## Resolution priority
 
-`mandatory organization/project policy > valid task selection > repository default > user default > system default (attended standard for unqualified scope)`.
+`mandatory organization/project policy > valid task selection > repository default > user default > system default (attended guided for unqualified scope)`. Attended `standard` remains an explicit opt-in when fewer pauses are selected.
 
 Record selected, recommended, minimum, effective level, resolution source, policy version, and owner override. Agent recommendations require concrete SAP risk triggers and are not mandatory unless policy says so.
 

@@ -73,7 +73,8 @@ knowledge dates — so the close-out is verified, not remembered.
 
 ## Knowledge entry
 
-One rule per entry, no dates in the body except `last confirmed`, no status:
+One rule per entry, no dates in the body except `last confirmed`. No workflow status
+(the inbox owns `open`/`drained`); lifecycle fields are optional:
 
 ```markdown
 ## <the rule, imperative>
@@ -88,6 +89,20 @@ One rule per entry, no dates in the body except `last confirmed`, no status:
 Confidence: `low` (once, unverified) · `medium` (verified in a table/test/run) ·
 `high` (more than once, or it cost a real failure). `Seen` counts confirmations, not
 mentions.
+
+Optional lifecycle fields — add only when an entry's evidence can age out:
+
+```markdown
+- **Status:** revalidation_required | superseded | rejected (omit while valid)
+- **Revalidation triggers:** release/component change, tool/MCP profile change, conflicting evidence
+- **Superseded by:** entry title or link (required when Status: superseded)
+```
+
+- After a release, component, tool/MCP profile or configuration change, mark entries
+  verified against the old one `revalidation_required` — not deleted, not cited as
+  verified. Re-check, then clear `Status` with fresh evidence and a new `Last confirmed`.
+- `superseded` points at its successor; `rejected` records the contradicting evidence.
+  History is kept; lifecycle changes are owner-approved, never automatic.
 
 ## Size discipline
 

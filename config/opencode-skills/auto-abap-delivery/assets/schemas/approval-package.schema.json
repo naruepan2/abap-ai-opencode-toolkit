@@ -23,6 +23,11 @@
     "spec_revision": { "type": "string", "minLength": 1 },
     "spec_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
     "verification_contract_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "capability_snapshot_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "allowed_tools": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
     "target": {
       "type": "object",
       "required": ["sid", "development_client", "runtime_client", "package", "language_version"],

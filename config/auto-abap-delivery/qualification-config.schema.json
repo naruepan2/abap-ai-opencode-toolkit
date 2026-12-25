@@ -105,7 +105,7 @@
       "required": ["execution_mode", "review_level", "notification_policy", "reason"],
       "properties": {
         "execution_mode": { "const": "attended" },
-        "review_level": { "const": "standard" },
+        "review_level": { "const": "guided" },
         "notification_policy": { "const": "review_blocked_or_complete" },
         "reason": { "$ref": "#/$defs/nonEmptyString" }
       }
@@ -211,7 +211,7 @@
           "properties": {
             "qualification_state": { "const": "unqualified" },
             "execution_mode": { "const": "attended" },
-            "review_level": { "const": "standard" }
+            "review_level": { "const": "guided" }
           }
         },
         "critical_resulting_state": {

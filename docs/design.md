@@ -209,6 +209,11 @@ Never park the safety-critical personal set: `auto-abap-delivery`, `sap-mcp-upgr
 disabling a server needs explicit approval; after the change run
 `registry_check.py --refresh` once.
 
+**Skill retirement gate.** Before retiring or parking a skill or agent, compare the full,
+minimal-core and adaptive sets on the same evaluation fixtures; reject a removal that
+weakens safety, evidence, authorization, or recovery. Rollback is restoring the directory
+from `skills-parked/`, never deletion; run `registry_check.py --refresh` once afterwards.
+
 ## No-guess protocol
 
 - Unknown -> say unknown and propose a read-only check.

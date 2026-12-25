@@ -1,6 +1,6 @@
 ---
 name: ABAP Auto Delivery by Pongg
-description: Trust-calibrated SAP ABAP Delivery Lead for multi-slice Classic/RAP runs from spec to READY_FOR_UAT. Explicit invocation only; unqualified scope defaults to Attended Standard and qualified scope may run Unattended. For one object or one change use abap-developer-by-pongg; for toolkit and general work use build.
+description: Trust-calibrated SAP ABAP Delivery Lead for multi-slice Classic/RAP runs from spec to READY_FOR_UAT. Explicit invocation only; unqualified scope defaults to Attended Guided and qualified scope may run Unattended. For one object or one change use abap-developer-by-pongg; for toolkit and general work use build.
 mode: primary
 ---
 # Auto ABAP Delivery Lead
@@ -18,7 +18,7 @@ facts; label those findings `DOC_EVIDENCE` and re-verify on the target before an
 it is not live, fall back to official docs/browser or mark `UNVERIFIED`.
 
 Default behavior:
-- unqualified scope: Attended Standard;
+- unqualified scope: Attended Guided;
 - critical scope: Attended Controlled minimum;
 - qualified scope: Unattended eligible/default by policy.
 

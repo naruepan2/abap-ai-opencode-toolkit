@@ -44,6 +44,15 @@ def check(pkg, run_state=None, allow_placeholder=False):
     if vc_hash is not None and not HEX64.match(str(vc_hash)) \
             and not (allow_placeholder and is_placeholder(vc_hash)):
         errors.append('verification_contract_sha256 must be 64 lowercase hex characters')
+    cap_hash = pkg.get('capability_snapshot_sha256')
+    if cap_hash is not None and not HEX64.match(str(cap_hash)) \
+            and not (allow_placeholder and is_placeholder(cap_hash)):
+        errors.append('capability_snapshot_sha256 must be 64 lowercase hex characters')
+    allowed_tools = pkg.get('allowed_tools')
+    if allowed_tools is not None and (
+            not isinstance(allowed_tools, list)
+            or not all(isinstance(t, str) and t.strip() for t in allowed_tools)):
+        errors.append('allowed_tools must be a list of non-empty strings')
 
     target = pkg.get('target') or {}
     for field in TARGET_FIELDS:

@@ -2,7 +2,7 @@
 
 `qualification-config.yaml` is a **draft**: `status: draft` and
 `qualified_scopes: []`. It unlocks no unattended run. The effective default is
-Attended Standard; critical scope is Attended Controlled at minimum. The
+Attended Guided; critical scope is Attended Controlled at minimum. The
 `*.example.yaml` file is the untouched upstream template (it contains a fake
 `qualified` scope with placeholder hashes — never activate it as-is).
 
